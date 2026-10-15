@@ -18,7 +18,7 @@ echo "
 # START PROMPT
 # ========================================
 
-read -p "📦 Base package (example: com.project.compose): " BASE_PACKAGE
+read -p "📦 Base package (example: com.leciel.design): " BASE_PACKAGE
 if [ -z "$BASE_PACKAGE" ]; then
   echo "❌ Base package cannot be empty."
   exit 1
@@ -64,7 +64,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.home"
+    namespace = "$BASE_PACKAGE.$PARENT_FOLDER.$MODULE_NAME"
     compileSdk = 36
 
     defaultConfig {

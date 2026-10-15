@@ -15,7 +15,7 @@ object ConstantLibs {
         "**/libandroidx.graphics.path.so",
         "**/libdatastore_shared_counter.so"
     )
-    const val BASE_NAME = "com.project.compose"
+    const val BASE_NAME = "com.leciel.design"
     const val MIN_SDK_VERSION = 26
     const val MAX_SDK_VERSION = 37
     const val KSP = "ksp"

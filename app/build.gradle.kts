@@ -3,10 +3,10 @@ plugins {
 }
 
 android {
-    namespace = "com.project.compose"
+    namespace = "com.leciel.design"
 
     defaultConfig {
-        applicationId = "com.project.compose"
+        applicationId = "com.leciel.design"
         versionCode = 1
         versionName = "0.0.1"
 

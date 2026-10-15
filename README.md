@@ -1,6 +1,12 @@
-# Jetpack Compose Starter Template
+# Le Ciel Design
 
-A starter template for Android development using Jetpack Compose with Nav3, following best practices and modularization.
+Android starter project for **Le Ciel Design**, built with Jetpack Compose and Navigation 3.
+
+- App name: **Le Ciel Design**
+- Application ID / base package: `com.leciel.design`
+- Gradle project: `LeCielDesign`
+
+Based on [Jetpack Compose Starter Template](https://github.com/dapoi/Jetpack-Compose-Starter-Template) by dapoi.
 
 ## Highlights
 - **Jetpack Compose UI** - Fully built using Jetpack Compose for a modern UI experience.
