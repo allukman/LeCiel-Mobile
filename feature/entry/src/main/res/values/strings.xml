@@ -1,0 +1,24 @@
+<resources>
+    <string name="entry_brand">Le Ciel Design</string>
+    <string name="entry_tagline">Bridal accessories &amp; jewelry</string>
+    <string name="entry_loading">Menyiapkan pengalaman Anda…</string>
+    <string name="entry_skip">Lewati</string>
+    <string name="entry_next">Selanjutnya</string>
+    <string name="entry_previous">Sebelumnya</string>
+    <string name="entry_guest">Jelajahi sebagai tamu</string>
+    <string name="entry_no_account">Jelajahi katalog tanpa membuat akun.</string>
+    <string name="entry_page">Halaman %1$d dari %2$d</string>
+    <string name="entry_chapter_discover">01 / TEMUKAN</string>
+    <string name="entry_chapter_save">02 / SIMPAN</string>
+    <string name="entry_chapter_consult">03 / CERITAKAN</string>
+    <string name="entry_explore_title">Detail kecil.\nMomen berarti.</string>
+    <string name="entry_explore_body">Temukan aksesori bridal dan jewelry yang melengkapi cerita Anda.</string>
+    <string name="entry_save_title">Simpan yang Anda sukai</string>
+    <string name="entry_save_body">Satukan pilihan favorit dalam wishlist pribadi di perangkat Anda.</string>
+    <string name="entry_consult_title">Wujudkan cerita Anda.</string>
+    <string name="entry_consult_body">Diskusikan pilihan Anda melalui WhatsApp. Jadwal kunjungan dikonfirmasi bersama tim Le Ciel.</string>
+    <string name="entry_read_error_title">Aplikasi belum siap</string>
+    <string name="entry_read_error_body">Preferensi lokal belum dapat dibaca. Silakan coba kembali.</string>
+    <string name="entry_retry">Coba lagi</string>
+    <string name="entry_save_error">Preferensi belum dapat disimpan. Tekan kembali tombol untuk mencoba lagi.</string>
+</resources>

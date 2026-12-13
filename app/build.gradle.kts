@@ -30,4 +30,5 @@ dependencies {
     implementation(projects.core.navigation)
     implementation(projects.feature.home)
     implementation(projects.feature.info)
+    implementation(projects.feature.entry)
 }
