@@ -111,6 +111,14 @@ internal fun HomeLandingScreen(
                     }
                 }
 
+                // Refined editorial Appointment banner (rental is initiated from Product Detail)
+                item(key = "appointment-banner", contentType = "campaign") {
+                    EditorialAppointmentBanner(
+                        onOpenAppointment = onOpenConsultation,
+                        modifier = Modifier.padding(horizontal = LeCielSpacing.screen)
+                    )
+                }
+
                 if (state.content == null) {
                     item(key = "initial-state", contentType = "state") {
                         if (state.loading) {
@@ -252,14 +260,88 @@ internal fun HomeLandingScreen(
                     }
                 }
 
-                item(key = "consultation", contentType = "campaign") {
-                    LeCielCampaignBanner(
-                        title = stringResource(R.string.home_consult_title),
-                        description = stringResource(R.string.home_consult_body),
-                        actionLabel = stringResource(R.string.home_consult_action),
-                        onAction = onOpenConsultation,
-                        modifier = Modifier.padding(horizontal = LeCielSpacing.screen)
+            }
+        }
+    }
+}
+
+@Composable
+private fun EditorialAppointmentBanner(
+    onOpenAppointment: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        onClick = onOpenAppointment,
+        shape = RoundedCornerShape(24.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .height(172.dp)
+    ) {
+        Box(Modifier.fillMaxSize()) {
+            LeCielProductImage(
+                imageUrl = leCielAssetUri("dikala_3.jpg"),
+                contentDescription = stringResource(R.string.home_appointment_title),
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.horizontalGradient(
+                            0.0f to Color(0xE6221C18),
+                            0.65f to Color(0xBD221C18),
+                            1.0f to Color(0x66221C18)
+                        )
                     )
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = stringResource(R.string.home_appointment_badge),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color(0xFFE5D2BE)
+                    )
+                    Text(
+                        text = stringResource(R.string.home_appointment_title),
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = Color.White,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = stringResource(R.string.home_appointment_sub),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color.White.copy(alpha = 0.86f),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.clip(RoundedCornerShape(50))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.home_appointment_cta),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "→",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 }
             }
         }

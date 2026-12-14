@@ -2,6 +2,10 @@
     <string name="home_brand">Le Ciel Design</string>
     <string name="home_tagline">BRIDAL ACCESSORIES &amp; JEWELRY</string>
     <string name="home_search">Cari headpiece, tiara, atau koleksi</string>
+    <string name="home_appointment_badge">SHOWROOM APPOINTMENT</string>
+    <string name="home_appointment_title">Kunjungi Showroom Le Ciel</string>
+    <string name="home_appointment_sub">Jadwalkan fitting bridal &amp; konsultasi custom di Jakarta atau Surabaya.</string>
+    <string name="home_appointment_cta">Buat Appointment</string>
     <string name="home_all_filter">Semua</string>
     <string name="home_collections">Semua Koleksi</string>
     <string name="home_products">Pilihan Untuk Anda</string>

@@ -77,7 +77,7 @@ import com.leciel.design.core.common.ui.theme.LeCielSpacing
 import com.leciel.design.core.navigation.helper.Navigator
 import com.leciel.design.core.navigation.route.CatalogGraph.ProductCatalogRoute
 import com.leciel.design.core.navigation.route.CatalogGraph.ProductDetailRoute
-import com.leciel.design.core.navigation.route.ConsultationGraph.ConsultationRoute
+import com.leciel.design.core.navigation.route.ConsultationGraph.RentalRequestRoute
 import com.leciel.design.feature.catalog.R
 import com.leciel.design.feature.catalog.viewmodel.ProductDetailUiState
 import com.leciel.design.feature.catalog.viewmodel.ProductDetailViewModel
@@ -103,7 +103,7 @@ internal fun ProductDetailRouteScreen(
             navigator.navigate(ProductDetailRoute(productId = productId))
         },
         onOpenConsultation = { productId, productName ->
-            navigator.navigate(ConsultationRoute(productId = productId, productName = productName))
+            navigator.navigate(RentalRequestRoute(productId = productId, productName = productName))
         },
         onToggleFavorite = viewModel::toggleFavorite
     )

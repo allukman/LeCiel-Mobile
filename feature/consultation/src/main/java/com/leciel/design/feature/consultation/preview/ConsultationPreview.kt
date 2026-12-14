@@ -3,7 +3,7 @@ package com.leciel.design.feature.consultation.preview
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.leciel.design.core.common.ui.theme.LeCielDesignTheme
-import com.leciel.design.core.data.model.consultation.ConsultationDraft
+import com.leciel.design.core.data.model.request.AppointmentRequestDraft
 import com.leciel.design.core.data.repository.DefaultShowroomRepository
 import com.leciel.design.feature.consultation.screen.ConsultationScreen
 import com.leciel.design.feature.consultation.viewmodel.ConsultationUiState
@@ -15,8 +15,9 @@ private fun ConsultationLightPreview() {
         ConsultationScreen(
             state = ConsultationUiState(
                 showrooms = DefaultShowroomRepository().getShowrooms(),
-                draft = ConsultationDraft(
+                draft = AppointmentRequestDraft(
                     showroomId = "jakarta",
+                    purpose = "Fitting Bridal",
                     productId = "dikala-dawn",
                     productName = "Di Ka La Dawn Headpiece"
                 )

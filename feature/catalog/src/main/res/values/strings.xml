@@ -48,7 +48,7 @@
     <string name="detail_attributes_heading">Detail Tambahan</string>
     <string name="detail_tags_heading">Karakter &amp; Gaya</string>
     <string name="detail_related_heading">Produk Serupa</string>
-    <string name="detail_consult_cta">Konsultasi Produk Ini</string>
+    <string name="detail_consult_cta">Ajukan Rental</string>
     <string name="detail_consult_unavailable_title">Konsultasi segera hadir</string>
     <string name="detail_consult_unavailable_body">Formulir konsultasi WhatsApp untuk %1$s akan tersedia pada tahap F06 (Consultation &amp; Showroom).</string>
     <string name="wishlist_title">Wishlist</string>

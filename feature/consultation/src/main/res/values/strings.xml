@@ -1,6 +1,10 @@
 <resources>
-    <string name="consult_title">Konsultasi Showroom</string>
-    <string name="consult_subtitle">Pilih lokasi showroom dan lengkapi detail singkat untuk melanjutkan percakapan dengan tim Le Ciel Design.</string>
+    <string name="consult_title">Buat Appointment</string>
+    <string name="consult_subtitle">Pilih showroom, preferensi waktu, dan tujuan kunjungan Anda. Pengajuan disimpan terlebih dahulu sebelum Anda melanjutkan via WhatsApp.</string>
+    <string name="consult_time_heading">Waktu Preferensi (opsional)</string>
+    <string name="consult_purpose_heading">Tujuan Kunjungan</string>
+    <string name="consult_purpose_error">Pilih tujuan kunjungan terlebih dahulu.</string>
+    <string name="consult_submit_cta">Kirim Pengajuan Appointment</string>
     <string name="consult_product_ref_label">Produk referensi</string>
     <string name="consult_showroom_heading">Pilih Showroom</string>
     <string name="consult_showroom_error">Pilih showroom Jakarta atau Surabaya terlebih dahulu.</string>
@@ -27,4 +31,32 @@
     <string name="consult_close">Tutup</string>
     <string name="consult_copied_toast">Pesan konsultasi disalin</string>
     <string name="consult_no_browser_toast">Tidak ada aplikasi yang dapat membuka tautan</string>
+    <string name="rental_title">Ajukan Rental</string>
+    <string name="rental_subtitle">Lengkapi detail acara dan kontak Anda. Pengajuan akan disimpan terlebih dahulu sebelum Anda melanjutkan komunikasi via WhatsApp.</string>
+    <string name="rental_product_label">Aksesori yang diajukan</string>
+    <string name="rental_phone_label">Nomor WhatsApp / Telepon</string>
+    <string name="rental_phone_helper">Minimal 8 digit untuk konfirmasi dari tim Le Ciel Design.</string>
+    <string name="rental_phone_required">Nomor telepon wajib diisi.</string>
+    <string name="rental_phone_invalid">Masukkan nomor telepon minimal 8 digit.</string>
+    <string name="rental_event_date_label">Tanggal acara / mulai sewa</string>
+    <string name="rental_event_date_placeholder">Pilih tanggal acara</string>
+    <string name="rental_event_date_error">Tanggal acara wajib dipilih.</string>
+    <string name="rental_event_type_heading">Jenis Acara</string>
+    <string name="rental_event_type_error">Pilih jenis acara terlebih dahulu.</string>
+    <string name="rental_showroom_heading">Preferensi Showroom</string>
+    <string name="rental_consent_label">Saya menyetujui data kontak digunakan tim Le Ciel Design untuk menindaklanjuti pengajuan ini.</string>
+    <string name="rental_consent_error">Persetujuan pemrosesan data wajib dicentang.</string>
+    <string name="rental_disclaimer_notice">Pengajuan yang tersimpan belum berarti aksesori tersedia atau tanggal terblokir. Konfirmasi ketersediaan dan jadwal dilakukan oleh tim Le Ciel Design.</string>
+    <string name="rental_submit_cta">Kirim Pengajuan Rental</string>
+    <string name="rental_submit_error">Pengajuan belum dapat disimpan. Silakan coba kembali.</string>
+    <string name="submitted_rental_title">Pengajuan Rental Tersimpan</string>
+    <string name="submitted_appointment_title">Pengajuan Appointment Tersimpan</string>
+    <string name="submitted_ref_label">Nomor Referensi</string>
+    <string name="submitted_copy_ref">Salin Referensi</string>
+    <string name="submitted_ref_copied_toast">Nomor referensi disalin</string>
+    <string name="submitted_status_pending">Menunggu Konfirmasi (Pending)</string>
+    <string name="submitted_guest_hint">Anda mengajukan sebagai tamu. Simpan nomor referensi ini dan lanjutkan komunikasi melalui WhatsApp.</string>
+    <string name="submitted_signed_in_hint">Pengajuan terikat pada akun Google Anda dan dapat dipantau pada menu Pengajuan Saya.</string>
+    <string name="submitted_whatsapp_cta">Lanjut via WhatsApp</string>
+    <string name="submitted_done_cta">Selesai</string>
 </resources>

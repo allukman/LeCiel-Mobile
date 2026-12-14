@@ -9,4 +9,10 @@ sealed interface ConsultationGraph : NavKey {
         val productId: String? = null,
         val productName: String? = null
     ) : ConsultationGraph
+
+    @Serializable
+    data class RentalRequestRoute(
+        val productId: String? = null,
+        val productName: String? = null
+    ) : ConsultationGraph
 }

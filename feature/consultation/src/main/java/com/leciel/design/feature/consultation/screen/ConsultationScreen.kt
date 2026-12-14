@@ -1,16 +1,11 @@
 package com.leciel.design.feature.consultation.screen
 
-import android.content.ActivityNotFoundException
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -27,7 +22,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -45,7 +40,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -57,21 +51,34 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leciel.design.core.common.ui.component.AppTopBar
 import com.leciel.design.core.common.ui.component.LeCielButton
 import com.leciel.design.core.common.ui.component.LeCielChoiceRow
+import com.leciel.design.core.common.ui.component.LeCielFilterChip
 import com.leciel.design.core.common.ui.component.LeCielNotice
 import com.leciel.design.core.common.ui.component.LeCielTextField
 import com.leciel.design.core.common.ui.component.attr.AppTopBarAttr
 import com.leciel.design.core.common.ui.theme.LeCielSpacing
-import com.leciel.design.core.data.model.consultation.ConsultationValidationError
+import com.leciel.design.core.data.model.request.AppointmentValidationError
 import com.leciel.design.core.navigation.helper.Navigator
 import com.leciel.design.core.navigation.route.ConsultationGraph.ConsultationRoute
 import com.leciel.design.feature.consultation.R
-import com.leciel.design.feature.consultation.viewmodel.ConsultationSubmission
 import com.leciel.design.feature.consultation.viewmodel.ConsultationUiState
 import com.leciel.design.feature.consultation.viewmodel.ConsultationViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+
+private val preferredTimeSlots = listOf(
+    "Pagi (10:00–12:00)",
+    "Siang (13:00–15:00)",
+    "Sore (15:00–17:00)"
+)
+
+private val visitPurposes = listOf(
+    "Fitting Bridal",
+    "Konsultasi Custom",
+    "Pilih Aksesori Sangjit",
+    "Kunjungan Showroom"
+)
 
 @Composable
 internal fun ConsultationRouteScreen(
@@ -83,8 +90,17 @@ internal fun ConsultationRouteScreen(
         viewModel.applyProductContext(args.productId, args.productName)
     }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    var fallbackSubmission by rememberSaveable { mutableStateOf<Pair<String, String>?>(null) }
+
+    val saved = state.submittedRequest
+    if (saved != null) {
+        val showroom = state.showrooms.find { it.id == saved.showroomId }
+        RequestSubmittedView(
+            request = saved,
+            showroom = showroom,
+            onDone = navigator::goBack
+        )
+        return
+    }
 
     ConsultationScreen(
         state = state,
@@ -93,27 +109,15 @@ internal fun ConsultationRouteScreen(
         onNameChange = viewModel::onNameChange,
         onContactChange = viewModel::onContactChange,
         onPreferredDateChange = viewModel::onPreferredDateChange,
+        onPreferredTimeSelect = viewModel::onPreferredTimeSelect,
+        onPurposeSelect = viewModel::onPurposeSelect,
         onNotesChange = viewModel::onNotesChange,
-        onSubmit = {
-            val submission = viewModel.prepareSubmission() ?: return@ConsultationScreen
-            launchWhatsAppOrFallback(
-                context = context,
-                submission = submission,
-                onFallback = { fallbackSubmission = submission.message to submission.showroom.officialLink }
-            )
-        }
+        onConsentChange = viewModel::onConsentChange,
+        onSubmit = viewModel::submit
     )
-
-    fallbackSubmission?.let { (message, officialLink) ->
-        ConsultationFallbackDialog(
-            message = message,
-            officialLink = officialLink,
-            onDismiss = { fallbackSubmission = null }
-        )
-    }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun ConsultationScreen(
     state: ConsultationUiState,
@@ -122,23 +126,28 @@ internal fun ConsultationScreen(
     onNameChange: (String) -> Unit,
     onContactChange: (String) -> Unit,
     onPreferredDateChange: (String?) -> Unit,
+    onPreferredTimeSelect: (String) -> Unit = {},
+    onPurposeSelect: (String) -> Unit = {},
     onNotesChange: (String) -> Unit,
+    onConsentChange: (Boolean) -> Unit = {},
     onSubmit: () -> Unit
 ) {
     var showDatePicker by rememberSaveable { mutableStateOf(false) }
     val draft = state.draft
 
-    val nameError = if (ConsultationValidationError.NAME_REQUIRED in state.errors) {
+    val nameError = if (AppointmentValidationError.NAME_REQUIRED in state.errors) {
         stringResource(R.string.consult_name_error)
     } else null
 
     val contactError = when {
-        ConsultationValidationError.CONTACT_REQUIRED in state.errors -> stringResource(R.string.consult_contact_required)
-        ConsultationValidationError.CONTACT_INVALID in state.errors -> stringResource(R.string.consult_contact_invalid)
+        AppointmentValidationError.CONTACT_REQUIRED in state.errors -> stringResource(R.string.consult_contact_required)
+        AppointmentValidationError.CONTACT_INVALID in state.errors -> stringResource(R.string.consult_contact_invalid)
         else -> null
     }
 
-    val showroomError = ConsultationValidationError.SHOWROOM_REQUIRED in state.errors
+    val showroomError = AppointmentValidationError.SHOWROOM_REQUIRED in state.errors
+    val purposeError = AppointmentValidationError.PURPOSE_REQUIRED in state.errors
+    val consentError = AppointmentValidationError.CONSENT_REQUIRED in state.errors
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
@@ -216,12 +225,40 @@ internal fun ConsultationScreen(
                                 title = showroom.city,
                                 description = "${showroom.locationNote}\n${showroom.serviceHours}",
                                 selected = draft.showroomId == showroom.id,
-                                onClick = { onSelectShowroom(showroom.id) }
+                                onClick = { if (!state.submitting) onSelectShowroom(showroom.id) }
                             )
                         }
                         if (showroomError) {
                             Text(
                                 text = stringResource(R.string.consult_showroom_error),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
+                    }
+                }
+
+                item(key = "purpose-section") {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = stringResource(R.string.consult_purpose_heading),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            visitPurposes.forEach { purpose ->
+                                LeCielFilterChip(
+                                    label = purpose,
+                                    selected = draft.purpose == purpose,
+                                    onClick = { if (!state.submitting) onPurposeSelect(purpose) }
+                                )
+                            }
+                        }
+                        if (purposeError) {
+                            Text(
+                                text = stringResource(R.string.consult_purpose_error),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.error
                             )
@@ -244,6 +281,7 @@ internal fun ConsultationScreen(
                             onValueChange = onNameChange,
                             label = stringResource(R.string.consult_name_label),
                             errorText = nameError,
+                            enabled = !state.submitting,
                             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words)
                         )
 
@@ -253,6 +291,7 @@ internal fun ConsultationScreen(
                             label = stringResource(R.string.consult_contact_label),
                             helperText = stringResource(R.string.consult_contact_helper),
                             errorText = contactError,
+                            enabled = !state.submitting,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
                         )
 
@@ -270,7 +309,7 @@ internal fun ConsultationScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(14.dp))
-                                    .clickable(role = Role.Button) { showDatePicker = true }
+                                    .clickable(enabled = !state.submitting, role = Role.Button) { showDatePicker = true }
                             ) {
                                 Row(
                                     modifier = Modifier
@@ -280,16 +319,37 @@ internal fun ConsultationScreen(
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Text(
-                                        text = draft.preferredDate ?: stringResource(R.string.consult_date_placeholder),
+                                        text = draft.preferredDate.ifBlank { stringResource(R.string.consult_date_placeholder) },
                                         style = MaterialTheme.typography.bodyLarge,
-                                        color = if (draft.preferredDate != null) MaterialTheme.colorScheme.onSurface
+                                        color = if (draft.preferredDate.isNotBlank()) MaterialTheme.colorScheme.onSurface
                                         else MaterialTheme.colorScheme.onSurfaceVariant
                                     )
-                                    if (draft.preferredDate != null) {
+                                    if (draft.preferredDate.isNotBlank()) {
                                         TextButton(onClick = { onPreferredDateChange(null) }) {
                                             Text(stringResource(R.string.consult_date_clear))
                                         }
                                     }
+                                }
+                            }
+                        }
+
+                        // Preferred time slots (optional)
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                text = stringResource(R.string.consult_time_heading),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                preferredTimeSlots.forEach { slot ->
+                                    LeCielFilterChip(
+                                        label = slot,
+                                        selected = draft.preferredTime == slot,
+                                        onClick = { if (!state.submitting) onPreferredTimeSelect(slot) }
+                                    )
                                 }
                             }
                         }
@@ -301,9 +361,46 @@ internal fun ConsultationScreen(
                             onValueChange = onNotesChange,
                             label = stringResource(R.string.consult_notes_label),
                             helperText = stringResource(R.string.consult_notes_helper),
+                            enabled = !state.submitting,
                             singleLine = false,
                             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
                         )
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable(enabled = !state.submitting) { onConsentChange(!draft.consentAccepted) }
+                                .padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Checkbox(
+                                checked = draft.consentAccepted,
+                                onCheckedChange = { if (!state.submitting) onConsentChange(it) }
+                            )
+                            Text(
+                                text = stringResource(R.string.rental_consent_label),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(start = 4.dp)
+                            )
+                        }
+
+                        if (consentError) {
+                            Text(
+                                text = stringResource(R.string.rental_consent_error),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
+
+                        if (state.submitError) {
+                            Text(
+                                text = stringResource(R.string.rental_submit_error),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
                     }
                 }
             }
@@ -313,8 +410,9 @@ internal fun ConsultationScreen(
                 shadowElevation = 6.dp
             ) {
                 LeCielButton(
-                    text = stringResource(R.string.consult_cta),
+                    text = stringResource(R.string.consult_submit_cta),
                     onClick = onSubmit,
+                    loading = state.submitting,
                     modifier = Modifier
                         .fillMaxWidth()
                         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
@@ -353,97 +451,8 @@ internal fun ConsultationScreen(
     }
 }
 
-@Composable
-private fun ConsultationFallbackDialog(
-    message: String,
-    officialLink: String,
-    onDismiss: () -> Unit
-) {
-    val context = LocalContext.current
-    val copiedToast = stringResource(R.string.consult_copied_toast)
-    val noBrowserToast = stringResource(R.string.consult_no_browser_toast)
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.consult_fallback_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    text = stringResource(R.string.consult_fallback_body),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant
-                ) {
-                    Text(
-                        text = message,
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(12.dp)
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    copyText(context, message)
-                    Toast.makeText(context, copiedToast, Toast.LENGTH_SHORT).show()
-                }
-            ) {
-                Text(stringResource(R.string.consult_copy_message))
-            }
-        },
-        dismissButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(
-                    onClick = {
-                        openExternalLink(context, officialLink, noBrowserToast)
-                    }
-                ) {
-                    Text(stringResource(R.string.consult_open_official))
-                }
-                TextButton(onClick = onDismiss) {
-                    Text(stringResource(R.string.consult_close))
-                }
-            }
-        }
-    )
-}
-
-private fun launchWhatsAppOrFallback(
-    context: Context,
-    submission: ConsultationSubmission,
-    onFallback: () -> Unit
-) {
-    val uri = submission.whatsAppUri
-    if (uri == null) {
-        onFallback()
-        return
-    }
-    try {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
-        context.startActivity(intent)
-    } catch (_: ActivityNotFoundException) {
-        onFallback()
-    }
-}
-
-private fun copyText(context: Context, text: String) {
-    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
-    clipboard.setPrimaryClip(ClipData.newPlainText("Konsultasi Le Ciel Design", text))
-}
-
-private fun openExternalLink(context: Context, url: String, errorToast: String) {
-    try {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-    } catch (_: ActivityNotFoundException) {
-        Toast.makeText(context, errorToast, Toast.LENGTH_SHORT).show()
-    }
-}
-
 private fun formatPreferredDate(millis: Long): String {
-    val formatter = SimpleDateFormat("dd MMMM yyyy", Locale("id", "ID")).apply {
+    val formatter = SimpleDateFormat("dd MMMM yyyy", Locale.forLanguageTag("id-ID")).apply {
         timeZone = TimeZone.getTimeZone("UTC")
     }
     return formatter.format(Date(millis))
