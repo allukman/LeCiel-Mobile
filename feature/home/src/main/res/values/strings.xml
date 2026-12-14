@@ -1,0 +1,32 @@
+<resources>
+    <string name="home_brand">Le Ciel Design</string>
+    <string name="home_tagline">BRIDAL ACCESSORIES &amp; JEWELRY</string>
+    <string name="home_search">Cari koleksi atau produk</string>
+    <string name="home_demo_notice">Pratinjau katalog · Seluruh nama dan gambar di halaman ini adalah contoh, bukan katalog resmi Le Ciel.</string>
+    <string name="home_collections">Jelajahi koleksi</string>
+    <string name="home_products">Pilihan untuk Anda</string>
+    <string name="home_view_all">Lihat semua</string>
+    <string name="home_explore">Temukan koleksi</string>
+    <string name="home_consult_title">Pilihan istimewa,\nberawal dari cerita Anda.</string>
+    <string name="home_consult_body">Ceritakan pilihan dan kebutuhan Anda bersama tim Le Ciel.</string>
+    <string name="home_consult_action">Konsultasi dengan Le Ciel</string>
+    <string name="home_loading">Menyiapkan koleksi…</string>
+    <string name="home_error_title">Home belum dapat dimuat</string>
+    <string name="home_error_body">Konten belum tersedia. Silakan coba kembali.</string>
+    <string name="home_retry">Coba lagi</string>
+    <string name="home_refresh">Muat ulang</string>
+    <string name="home_refresh_error">Pembaruan gagal. Konten sebelumnya tetap ditampilkan.</string>
+    <string name="home_empty_title">Koleksi akan segera hadir</string>
+    <string name="home_empty_body">Belum ada konten untuk ditampilkan saat ini.</string>
+    <string name="home_collections_empty">Belum ada koleksi pilihan.</string>
+    <string name="home_products_empty">Belum ada produk unggulan.</string>
+    <string name="home_unnamed_product">Produk tanpa nama</string>
+    <string name="home_unnamed_collection">Koleksi</string>
+    <string name="home_search_pending">Pencarian katalog belum tersedia. Fitur ini akan terhubung saat katalog produk siap.</string>
+    <string name="home_catalog_pending">Katalog lengkap belum tersedia. Konten Home ini masih berupa contoh.</string>
+    <string name="home_detail_pending">Detail produk belum tersedia. Produk contoh ini belum dapat dikonsultasikan.</string>
+    <string name="home_wishlist_pending">Wishlist belum tersedia. Produk ini belum disimpan sebagai favorit.</string>
+    <string name="home_consult_pending">Konsultasi belum tersedia. Informasi dan nomor WhatsApp showroom masih menunggu verifikasi.</string>
+    <string name="home_pending_title">Segera hadir</string>
+    <string name="home_close">Mengerti</string>
+</resources>

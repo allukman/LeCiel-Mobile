@@ -1,0 +1,19 @@
+{
+  "banner": {
+    "title": "Detail kecil,\nmomen yang berarti.",
+    "description": "Sebuah eksplorasi aksesori bridal dalam nuansa lembut dan elegan.",
+    "collectionId": "demo-bridal",
+    "imageKey": "bridal"
+  },
+  "collections": [
+    {"id": "demo-bridal", "name": "Contoh Bridal", "imageKey": "bridal"},
+    {"id": "demo-jewelry", "name": "Contoh Jewelry", "imageKey": "jewelry"},
+    {"id": "demo-details", "name": "Contoh Detail", "imageKey": "detail"}
+  ],
+  "products": [
+    {"id": "demo-comb", "collectionId": "demo-bridal", "name": "Contoh Pearl Comb", "imageKey": "bridal"},
+    {"id": "demo-earrings", "collectionId": "demo-jewelry", "name": "Contoh Pearl Earrings", "imageKey": "jewelry"},
+    {"id": "demo-hairpiece", "collectionId": "demo-details", "name": "Contoh Bridal Hairpiece", "imageKey": "detail"},
+    {"id": "demo-keepsake", "collectionId": "demo-jewelry", "name": "Contoh Keepsake Set", "imageKey": "jewelry"}
+  ]
+}

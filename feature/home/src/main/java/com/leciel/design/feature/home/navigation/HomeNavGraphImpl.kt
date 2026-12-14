@@ -8,13 +8,13 @@ import com.leciel.design.core.navigation.route.HomeGraph.HomeFetchApiRoute
 import com.leciel.design.core.navigation.route.HomeGraph.HomeLandingRoute
 import com.leciel.design.core.navigation.route.HomeGraph.HomeReceivedObjectRoute
 import com.leciel.design.feature.home.screen.HomeFetchApiScreen
-import com.leciel.design.feature.home.screen.HomeLandingScreen
+import com.leciel.design.feature.home.screen.HomeRoute
 import com.leciel.design.feature.home.screen.HomeReceivedObjectScreen
 import javax.inject.Inject
 
 class HomeNavGraphImpl @Inject constructor() : BaseNavGraph {
     override fun EntryProviderScope<NavKey>.createGraph(navigator: Navigator) {
-        entry<HomeLandingRoute> { HomeLandingScreen(navigator) }
+        entry<HomeLandingRoute> { HomeRoute() }
         entry<HomeReceivedObjectRoute> { args -> HomeReceivedObjectScreen(navigator, args) }
         entry<HomeFetchApiRoute> { HomeFetchApiScreen(navigator) }
     }

@@ -1,6 +1,8 @@
 package com.leciel.design.core.common.ui.component
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -18,8 +20,13 @@ fun LeCielProductImage(
     imageUrl: String?,
     contentDescription: String?,
     modifier: Modifier = Modifier,
-    unavailableLabel: String = "Foto belum tersedia"
+    unavailableLabel: String = "Foto belum tersedia",
+    imageRes: Int? = null
 ) {
+    if (imageRes != null) {
+        Image(painterResource(imageRes), contentDescription, modifier, contentScale = ContentScale.Crop)
+        return
+    }
     SubcomposeAsyncImage(
         model = imageUrl, contentDescription = contentDescription,
         modifier = modifier.background(MaterialTheme.colorScheme.surfaceVariant),
@@ -74,11 +81,12 @@ fun LeCielProductCard(
     favorite: Boolean,
     onClick: () -> Unit,
     onFavoriteChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    imageRes: Int? = null
 ) {
     Column(modifier) {
         Card(onClick = onClick, shape = MaterialTheme.shapes.small) {
-            LeCielProductImage(imageUrl, name, Modifier.fillMaxWidth().aspectRatio(0.8f))
+            LeCielProductImage(imageUrl, name, Modifier.fillMaxWidth().aspectRatio(0.8f), imageRes = imageRes)
             Column(Modifier.padding(LeCielSpacing.md)) {
                 Text(collection, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -92,9 +100,9 @@ fun LeCielProductCard(
 }
 
 @Composable
-fun LeCielCollectionCard(title: String, imageUrl: String?, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun LeCielCollectionCard(title: String, imageUrl: String?, onClick: () -> Unit, modifier: Modifier = Modifier, imageRes: Int? = null) {
     Card(onClick = onClick, modifier = modifier, shape = MaterialTheme.shapes.small) {
-        LeCielProductImage(imageUrl, null, Modifier.fillMaxWidth().aspectRatio(1.5f))
+        LeCielProductImage(imageUrl, null, Modifier.fillMaxWidth().aspectRatio(1.5f), imageRes = imageRes)
         Text(title, Modifier.padding(LeCielSpacing.md), style = MaterialTheme.typography.headlineSmall)
     }
 }
@@ -119,11 +127,13 @@ fun LeCielCampaignBanner(
     actionLabel: String,
     onAction: () -> Unit,
     modifier: Modifier = Modifier,
-    imageUrl: String? = null
+    imageUrl: String? = null,
+    imageRes: Int? = null,
+    imageAspectRatio: Float = 1.8f
 ) {
     Surface(modifier, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceVariant) {
         Column {
-            if (imageUrl != null) LeCielProductImage(imageUrl, null, Modifier.fillMaxWidth().aspectRatio(1.8f))
+            if (imageUrl != null || imageRes != null) LeCielProductImage(imageUrl, null, Modifier.fillMaxWidth().aspectRatio(imageAspectRatio), imageRes = imageRes)
             Column(Modifier.padding(LeCielSpacing.lg), verticalArrangement = Arrangement.spacedBy(LeCielSpacing.md)) {
                 Text(title, style = MaterialTheme.typography.headlineLarge)
                 Text(description, style = MaterialTheme.typography.bodyMedium)

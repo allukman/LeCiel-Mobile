@@ -1,6 +1,7 @@
 package com.leciel.design.core.navigation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -52,9 +53,9 @@ fun AppNavHost(navGraphs: Set<@JvmSuppressWildcards BaseNavGraph>) {
         }
     }
 
-    Box(contentAlignment = BottomCenter) {
+    Column(Modifier.fillMaxSize()) {
         NavDisplay(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.weight(1f).fillMaxWidth(),
             entries = navigationState.toEntries(entryProvider),
             onBack = { navigator.goBack() }
         )
