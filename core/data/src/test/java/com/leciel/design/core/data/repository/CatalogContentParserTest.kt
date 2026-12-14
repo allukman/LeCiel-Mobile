@@ -56,8 +56,8 @@ class CatalogContentParserTest {
         assertTrue(catalog.collections.size >= 5)
         assertTrue(catalog.products.size >= 10)
         assertTrue(catalog.products.all { product -> catalog.collections.any { it.id == product.collectionId } })
-        assertTrue(catalog.collections.all { !it.name.isNullOrBlank() && !it.name!!.contains("Contoh", ignoreCase = true) })
-        assertTrue(catalog.products.all { !it.name.isNullOrBlank() && !it.name!!.contains("Contoh", ignoreCase = true) })
+        assertTrue(catalog.collections.all { val name = it.name; !name.isNullOrBlank() && !name.contains("Contoh", ignoreCase = true) })
+        assertTrue(catalog.products.all { val name = it.name; !name.isNullOrBlank() && !name.contains("Contoh", ignoreCase = true) })
 
         val catalogCollectionIds = catalog.collections.map { it.id }.toSet()
         assertTrue(home.collections.all { it.id in catalogCollectionIds })

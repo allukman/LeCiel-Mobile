@@ -54,6 +54,6 @@ class HomeContentParserTest {
         assertTrue(home.collections.size >= 5)
         assertTrue(home.products.size >= 6)
         assertTrue(home.products.all { product -> home.collections.any { it.id == product.collectionId } })
-        assertTrue(home.products.all { !it.name.isNullOrBlank() && !it.name!!.contains("Contoh", ignoreCase = true) })
+        assertTrue(home.products.all { val name = it.name; !name.isNullOrBlank() && !name.contains("Contoh", ignoreCase = true) })
     }
 }
