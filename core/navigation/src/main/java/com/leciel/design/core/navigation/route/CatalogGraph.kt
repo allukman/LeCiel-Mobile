@@ -8,6 +8,9 @@ sealed interface CatalogGraph : NavKey {
     data object CollectionsLandingRoute : CatalogGraph
 
     @Serializable
+    data object WishlistLandingRoute : CatalogGraph
+
+    @Serializable
     data class ProductCatalogRoute(
         val collectionId: String? = null,
         val initialSearchFocus: Boolean = false

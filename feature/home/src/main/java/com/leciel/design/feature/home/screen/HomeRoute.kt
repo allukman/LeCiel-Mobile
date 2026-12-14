@@ -22,6 +22,7 @@ internal fun HomeRoute(
         onOpenSearch = { navigator.navigate(ProductCatalogRoute(initialSearchFocus = true)) },
         onOpenCollections = { navigator.navigate(CollectionsLandingRoute) },
         onOpenCatalog = { collectionId -> navigator.navigate(ProductCatalogRoute(collectionId = collectionId)) },
-        onOpenProduct = { productId -> navigator.navigate(ProductDetailRoute(productId = productId)) }
+        onOpenProduct = { productId -> navigator.navigate(ProductDetailRoute(productId = productId)) },
+        onToggleFavorite = viewModel::toggleFavorite
     )
 }

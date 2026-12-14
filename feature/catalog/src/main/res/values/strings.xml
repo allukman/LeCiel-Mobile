@@ -51,4 +51,16 @@
     <string name="detail_consult_cta">Konsultasi Produk Ini</string>
     <string name="detail_consult_unavailable_title">Konsultasi segera hadir</string>
     <string name="detail_consult_unavailable_body">Formulir konsultasi WhatsApp untuk %1$s akan tersedia pada tahap F06 (Consultation &amp; Showroom).</string>
+    <string name="wishlist_title">Wishlist</string>
+    <string name="wishlist_subtitle_count">%1$d produk tersimpan di perangkat Anda</string>
+    <string name="wishlist_subtitle_empty">Simpan aksesori favorit Anda tanpa login</string>
+    <string name="wishlist_offline_notice">Wishlist tersimpan secara lokal di perangkat Anda dan dapat diakses kapan saja tanpa login.</string>
+    <string name="wishlist_loading">Memuat wishlist…</string>
+    <string name="wishlist_error_title">Wishlist belum dapat dimuat</string>
+    <string name="wishlist_error_body">Terjadi kendala saat memuat katalog wishlist. Silakan coba lagi.</string>
+    <string name="wishlist_empty_title">Wishlist masih kosong</string>
+    <string name="wishlist_empty_body">Buka detail produk dan tekan ikon hati untuk menyimpannya di sini.</string>
+    <string name="wishlist_explore_cta">Jelajahi Koleksi</string>
+    <string name="wishlist_added_toast">Ditambahkan ke wishlist</string>
+    <string name="wishlist_removed_toast">Dihapus dari wishlist</string>
 </resources>

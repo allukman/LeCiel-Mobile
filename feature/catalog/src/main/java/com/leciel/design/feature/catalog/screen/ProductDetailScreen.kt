@@ -1,5 +1,6 @@
 package com.leciel.design.feature.catalog.screen
 
+import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -52,6 +53,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
@@ -69,6 +71,7 @@ import com.leciel.design.core.common.ui.component.LeCielMessageState
 import com.leciel.design.core.common.ui.component.LeCielProductCard
 import com.leciel.design.core.common.ui.component.LeCielProductImage
 import com.leciel.design.core.common.ui.component.LeCielSectionHeader
+import com.leciel.design.core.common.ui.component.LeCielWishlistActiveColor
 import com.leciel.design.core.common.ui.component.leCielAssetUri
 import com.leciel.design.core.common.ui.theme.LeCielSpacing
 import com.leciel.design.core.navigation.helper.Navigator
@@ -77,8 +80,6 @@ import com.leciel.design.core.navigation.route.CatalogGraph.ProductDetailRoute
 import com.leciel.design.feature.catalog.R
 import com.leciel.design.feature.catalog.viewmodel.ProductDetailUiState
 import com.leciel.design.feature.catalog.viewmodel.ProductDetailViewModel
-
-private enum class DetailPlaceholder { Wishlist, Consultation }
 
 @Composable
 internal fun ProductDetailRouteScreen(
@@ -99,7 +100,8 @@ internal fun ProductDetailRouteScreen(
         },
         onOpenRelatedProduct = { productId ->
             navigator.navigate(ProductDetailRoute(productId = productId))
-        }
+        },
+        onToggleFavorite = viewModel::toggleFavorite
     )
 }
 
@@ -110,12 +112,15 @@ internal fun ProductDetailScreen(
     onBack: () -> Unit,
     onRetry: () -> Unit,
     onOpenCollection: (String) -> Unit,
-    onOpenRelatedProduct: (String) -> Unit
+    onOpenRelatedProduct: (String) -> Unit,
+    onToggleFavorite: (String) -> Unit = {}
 ) {
-    var placeholder by rememberSaveable { mutableStateOf<DetailPlaceholder?>(null) }
-    var placeholderProductName by rememberSaveable { mutableStateOf<String?>(null) }
+    var consultProductName by rememberSaveable { mutableStateOf<String?>(null) }
     var viewerStartPage by rememberSaveable { mutableStateOf<Int?>(null) }
 
+    val context = LocalContext.current
+    val addedToast = stringResource(R.string.wishlist_added_toast)
+    val removedToast = stringResource(R.string.wishlist_removed_toast)
     val unnamedProduct = stringResource(R.string.catalog_unnamed_product)
     val unnamedCollection = stringResource(R.string.catalog_unnamed_collection)
 
@@ -296,12 +301,8 @@ internal fun ProductDetailScreen(
                                             name = relatedName,
                                             collection = collectionName,
                                             imageUrl = leCielAssetUri(related.imageKey),
-                                            favorite = false,
+                                            favorite = related.id in state.favoriteIds,
                                             onClick = { onOpenRelatedProduct(related.id) },
-                                            onFavoriteChange = {
-                                                placeholderProductName = relatedName
-                                                placeholder = DetailPlaceholder.Wishlist
-                                            },
                                             modifier = Modifier.width(172.dp)
                                         )
                                     }
@@ -323,25 +324,30 @@ internal fun ProductDetailScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
+                            val isFavorite = product.id in state.favoriteIds
                             Surface(
                                 shape = CircleShape,
-                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                color = if (isFavorite) LeCielWishlistActiveColor.copy(alpha = 0.14f)
+                                else MaterialTheme.colorScheme.surfaceVariant,
+                                border = if (isFavorite) BorderStroke(1.dp, LeCielWishlistActiveColor.copy(alpha = 0.4f))
+                                else null,
                                 modifier = Modifier.size(54.dp)
                             ) {
                                 LeCielFavoriteButton(
-                                    favorite = false,
+                                    favorite = isFavorite,
                                     onFavoriteChange = {
-                                        placeholderProductName = displayName
-                                        placeholder = DetailPlaceholder.Wishlist
+                                        onToggleFavorite(product.id)
+                                        Toast.makeText(
+                                            context,
+                                            if (isFavorite) removedToast else addedToast,
+                                            Toast.LENGTH_SHORT
+                                        ).show()
                                     }
                                 )
                             }
                             LeCielButton(
                                 text = stringResource(R.string.detail_consult_cta),
-                                onClick = {
-                                    placeholderProductName = displayName
-                                    placeholder = DetailPlaceholder.Consultation
-                                },
+                                onClick = { consultProductName = displayName },
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(54.dp)
@@ -364,22 +370,13 @@ internal fun ProductDetailScreen(
         }
     }
 
-    placeholder?.let { current ->
-        val name = placeholderProductName ?: unnamedProduct
-        val (title, body) = when (current) {
-            DetailPlaceholder.Wishlist ->
-                stringResource(R.string.catalog_wishlist_unavailable_title) to
-                    stringResource(R.string.catalog_wishlist_unavailable_body, name)
-            DetailPlaceholder.Consultation ->
-                stringResource(R.string.detail_consult_unavailable_title) to
-                    stringResource(R.string.detail_consult_unavailable_body, name)
-        }
+    consultProductName?.let { name ->
         AlertDialog(
-            onDismissRequest = { placeholder = null },
-            title = { Text(title) },
-            text = { Text(body) },
+            onDismissRequest = { consultProductName = null },
+            title = { Text(stringResource(R.string.detail_consult_unavailable_title)) },
+            text = { Text(stringResource(R.string.detail_consult_unavailable_body, name)) },
             confirmButton = {
-                TextButton(onClick = { placeholder = null }) {
+                TextButton(onClick = { consultProductName = null }) {
                     Text(stringResource(R.string.catalog_placeholder_close))
                 }
             }

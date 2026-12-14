@@ -29,8 +29,6 @@ import com.leciel.design.core.data.model.home.HomeProduct
 import com.leciel.design.feature.home.R
 import com.leciel.design.feature.home.viewmodel.HomeUiState
 
-private enum class HomeNotice { Wishlist, Consultation }
-
 @Composable
 internal fun HomeLandingScreen(
     state: HomeUiState,
@@ -38,16 +36,11 @@ internal fun HomeLandingScreen(
     onOpenSearch: () -> Unit = {},
     onOpenCollections: () -> Unit = {},
     onOpenCatalog: (String?) -> Unit = {},
-    onOpenProduct: (String) -> Unit = {}
+    onOpenProduct: (String) -> Unit = {},
+    onToggleFavorite: (String) -> Unit = {}
 ) {
-    var notice by rememberSaveable { mutableStateOf<HomeNotice?>(null) }
-    var selectedName by rememberSaveable { mutableStateOf<String?>(null) }
+    var showConsultNotice by rememberSaveable { mutableStateOf(false) }
     var selectedFilterId by rememberSaveable { mutableStateOf<String?>(null) }
-
-    fun showNotice(value: HomeNotice, name: String? = null) {
-        selectedName = name
-        notice = value
-    }
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
@@ -250,9 +243,9 @@ internal fun HomeLandingScreen(
                             EditorialShowcaseCard(
                                 product = product,
                                 collectionName = collectionName,
+                                isWishlisted = product.id in state.favoriteIds,
                                 onOpenProduct = { onOpenProduct(product.id) },
                                 onOpenCollection = { onOpenCatalog(product.collectionId) },
-                                onFavorite = { showNotice(HomeNotice.Wishlist, product.name) },
                                 modifier = Modifier.padding(horizontal = LeCielSpacing.screen)
                             )
                         }
@@ -264,7 +257,7 @@ internal fun HomeLandingScreen(
                         title = stringResource(R.string.home_consult_title),
                         description = stringResource(R.string.home_consult_body),
                         actionLabel = stringResource(R.string.home_consult_action),
-                        onAction = { showNotice(HomeNotice.Consultation) },
+                        onAction = { showConsultNotice = true },
                         modifier = Modifier.padding(horizontal = LeCielSpacing.screen)
                     )
                 }
@@ -272,17 +265,13 @@ internal fun HomeLandingScreen(
         }
     }
 
-    notice?.let { selected ->
-        val message = when (selected) {
-            HomeNotice.Wishlist -> R.string.home_wishlist_pending
-            HomeNotice.Consultation -> R.string.home_consult_pending
-        }
+    if (showConsultNotice) {
         AlertDialog(
-            onDismissRequest = { notice = null },
-            title = { Text(selectedName ?: stringResource(R.string.home_pending_title)) },
-            text = { Text(stringResource(message)) },
+            onDismissRequest = { showConsultNotice = false },
+            title = { Text(stringResource(R.string.home_pending_title)) },
+            text = { Text(stringResource(R.string.home_consult_pending)) },
             confirmButton = {
-                TextButton(onClick = { notice = null }) {
+                TextButton(onClick = { showConsultNotice = false }) {
                     Text(stringResource(R.string.home_close))
                 }
             }
@@ -340,9 +329,9 @@ private fun CompactCategoryCard(
 private fun EditorialShowcaseCard(
     product: HomeProduct,
     collectionName: String,
+    isWishlisted: Boolean,
     onOpenProduct: () -> Unit,
     onOpenCollection: () -> Unit,
-    onFavorite: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val displayName = product.name ?: stringResource(R.string.home_unnamed_product)
@@ -374,16 +363,12 @@ private fun EditorialShowcaseCard(
                     )
             )
 
-            // Floating circular favorite button at top-right
-            Surface(
-                shape = CircleShape,
-                color = Color.White.copy(alpha = 0.85f),
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(14.dp)
-                    .size(40.dp)
-            ) {
-                LeCielFavoriteButton(favorite = false, onFavoriteChange = { onFavorite() })
+            if (isWishlisted) {
+                LeCielWishlistBadge(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(14.dp)
+                )
             }
 
             // Frosted bottom info + action pill bar matching reference

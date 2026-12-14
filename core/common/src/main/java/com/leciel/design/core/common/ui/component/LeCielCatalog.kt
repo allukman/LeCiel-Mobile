@@ -40,6 +40,8 @@ fun LeCielProductImage(
     )
 }
 
+val LeCielWishlistActiveColor = androidx.compose.ui.graphics.Color(0xFFC84B5B)
+
 @Composable
 fun LeCielFavoriteButton(
     favorite: Boolean,
@@ -50,23 +52,56 @@ fun LeCielFavoriteButton(
 ) {
     IconToggleButton(checked = favorite, onCheckedChange = onFavoriteChange,
         modifier = modifier.sizeIn(minWidth = LeCielSpacing.touchTarget, minHeight = LeCielSpacing.touchTarget)) {
-        // A vector path avoids adding an icon-library dependency.
         Icon(
-            imageVector = FavoriteIcon,
+            imageVector = if (favorite) FavoriteFilledIcon else FavoriteOutlineIcon,
             contentDescription = if (favorite) removeLabel else addLabel,
-            tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+            tint = if (favorite) LeCielWishlistActiveColor else MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
 
-private val FavoriteIcon by lazy {
+/** Non-clickable visual indicator shown on cards when a product is already in the wishlist. */
+@Composable
+fun LeCielWishlistBadge(modifier: Modifier = Modifier) {
+    Surface(
+        shape = androidx.compose.foundation.shape.CircleShape,
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+        shadowElevation = 2.dp,
+        modifier = modifier.size(32.dp)
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                imageVector = FavoriteFilledIcon,
+                contentDescription = "Tersimpan di wishlist",
+                tint = LeCielWishlistActiveColor,
+                modifier = Modifier.size(18.dp)
+            )
+        }
+    }
+}
+
+private val FavoriteFilledIcon by lazy {
     androidx.compose.ui.graphics.vector.ImageVector.Builder(
-        name = "Favorite", defaultWidth = 24.dp, defaultHeight = 24.dp,
+        name = "FavoriteFilled", defaultWidth = 24.dp, defaultHeight = 24.dp,
         viewportWidth = 24f, viewportHeight = 24f
     ).apply {
         addPath(
             pathData = androidx.compose.ui.graphics.vector.PathParser().parsePathString(
-                "M12,21 L10.55,19.68 C5.4,15.01 2,11.92 2,8.13 C2,5.04 4.42,2.62 7.5,2.62 C9.24,2.62 10.91,3.43 12,4.71 C13.09,3.43 14.76,2.62 16.5,2.62 C19.58,2.62 22,5.04 22,8.13 C22,11.92 18.6,15.01 13.45,19.69 Z"
+                "M12,21.35 L10.55,20.03 C5.4,15.36 2,12.28 2,8.5 C2,5.42 4.42,3 7.5,3 C9.24,3 10.91,3.81 12,5.09 C13.09,3.81 14.76,3 16.5,3 C19.58,3 22,5.42 22,8.5 C22,12.28 18.6,15.36 13.45,20.04 Z"
+            ).toNodes(),
+            fill = androidx.compose.ui.graphics.SolidColor(androidx.compose.ui.graphics.Color.Black)
+        )
+    }.build()
+}
+
+private val FavoriteOutlineIcon by lazy {
+    androidx.compose.ui.graphics.vector.ImageVector.Builder(
+        name = "FavoriteOutline", defaultWidth = 24.dp, defaultHeight = 24.dp,
+        viewportWidth = 24f, viewportHeight = 24f
+    ).apply {
+        addPath(
+            pathData = androidx.compose.ui.graphics.vector.PathParser().parsePathString(
+                "M16.5,3 C14.76,3 13.09,3.81 12,5.09 C10.91,3.81 9.24,3 7.5,3 C4.42,3 2,5.42 2,8.5 C2,12.28 5.4,15.36 10.55,20.04 L12,21.35 L13.45,20.03 C18.6,15.36 22,12.28 22,8.5 C22,5.42 19.58,3 16.5,3 Z M12.1,18.55 L12,18.65 L11.9,18.55 C7.14,14.24 4,11.39 4,8.5 C4,6.5 5.5,5 7.5,5 C9.04,5 10.54,5.99 11.07,7.36 L12.94,7.36 C13.46,5.99 14.96,5 16.5,5 C18.5,5 20,6.5 20,8.5 C20,11.39 16.86,14.24 12.1,18.55 Z"
             ).toNodes(),
             fill = androidx.compose.ui.graphics.SolidColor(androidx.compose.ui.graphics.Color.Black)
         )
@@ -78,9 +113,9 @@ fun LeCielProductCard(
     name: String,
     collection: String,
     imageUrl: String?,
-    favorite: Boolean,
+    favorite: Boolean = false,
     onClick: () -> Unit,
-    onFavoriteChange: (Boolean) -> Unit,
+    onFavoriteChange: ((Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier,
     imageRes: Int? = null
 ) {
@@ -99,15 +134,23 @@ fun LeCielProductCard(
                     .aspectRatio(0.85f),
                 imageRes = imageRes
             )
-            Surface(
-                shape = androidx.compose.foundation.shape.CircleShape,
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.86f),
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(LeCielSpacing.sm)
-                    .size(38.dp)
-            ) {
-                LeCielFavoriteButton(favorite, onFavoriteChange)
+            if (onFavoriteChange != null) {
+                Surface(
+                    shape = androidx.compose.foundation.shape.CircleShape,
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.86f),
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(LeCielSpacing.sm)
+                        .size(38.dp)
+                ) {
+                    LeCielFavoriteButton(favorite, onFavoriteChange)
+                }
+            } else if (favorite) {
+                LeCielWishlistBadge(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(LeCielSpacing.sm)
+                )
             }
         }
         Column(Modifier.padding(horizontal = LeCielSpacing.md, vertical = 12.dp)) {

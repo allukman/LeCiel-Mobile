@@ -8,6 +8,7 @@ import com.leciel.design.core.data.model.catalog.CatalogFilterEngine
 import com.leciel.design.core.data.model.catalog.CatalogProduct
 import com.leciel.design.core.data.model.catalog.CatalogSortOption
 import com.leciel.design.core.data.repository.CatalogRepository
+import com.leciel.design.core.data.repository.WishlistRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.io.IOException
 import javax.inject.Inject
@@ -22,7 +23,8 @@ data class ProductCatalogUiState(
     val error: Boolean = false,
     val query: String = "",
     val selectedCollectionId: String? = null,
-    val sortOption: CatalogSortOption = CatalogSortOption.NAME_ASC
+    val sortOption: CatalogSortOption = CatalogSortOption.NAME_ASC,
+    val favoriteIds: Set<String> = emptySet()
 ) {
     val collections: List<CatalogCollection>
         get() = content?.collections.orEmpty()
@@ -44,7 +46,8 @@ data class ProductCatalogUiState(
 
 @HiltViewModel
 class ProductCatalogViewModel @Inject constructor(
-    private val repository: CatalogRepository
+    private val repository: CatalogRepository,
+    private val wishlistRepository: WishlistRepository
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(ProductCatalogUiState())
     val uiState = _uiState.asStateFlow()
@@ -53,6 +56,11 @@ class ProductCatalogViewModel @Inject constructor(
 
     init {
         load()
+        viewModelScope.launch {
+            wishlistRepository.observeFavoriteIds().collect { ids ->
+                _uiState.value = _uiState.value.copy(favoriteIds = ids)
+            }
+        }
     }
 
     fun applyInitialCollection(collectionId: String?) {
@@ -108,5 +116,11 @@ class ProductCatalogViewModel @Inject constructor(
 
     fun onResetFilters() {
         _uiState.value = _uiState.value.copy(query = "", selectedCollectionId = null)
+    }
+
+    fun toggleFavorite(productId: String) {
+        viewModelScope.launch {
+            wishlistRepository.toggle(productId)
+        }
     }
 }

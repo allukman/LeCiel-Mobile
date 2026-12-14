@@ -78,7 +78,8 @@ internal fun ProductCatalogRouteScreen(
         onSelectCollection = viewModel::onSelectCollection,
         onSelectSort = viewModel::onSelectSort,
         onResetFilters = viewModel::onResetFilters,
-        onOpenProduct = { productId -> navigator.navigate(ProductDetailRoute(productId = productId)) }
+        onOpenProduct = { productId -> navigator.navigate(ProductDetailRoute(productId = productId)) },
+        onToggleFavorite = viewModel::toggleFavorite
     )
 }
 
@@ -93,10 +94,10 @@ internal fun ProductCatalogScreen(
     onSelectCollection: (String?) -> Unit,
     onSelectSort: (CatalogSortOption) -> Unit,
     onResetFilters: () -> Unit,
-    onOpenProduct: (String) -> Unit = {}
+    onOpenProduct: (String) -> Unit = {},
+    onToggleFavorite: (String) -> Unit = {}
 ) {
     var showSortSheet by rememberSaveable { mutableStateOf(false) }
-    var wishlistPlaceholderProduct by rememberSaveable { mutableStateOf<String?>(null) }
     val searchFocusRequester = remember { FocusRequester() }
 
     LaunchedEffect(initialSearchFocus) {
@@ -268,9 +269,8 @@ internal fun ProductCatalogScreen(
                                                 name = displayName,
                                                 collection = collectionName,
                                                 imageUrl = leCielAssetUri(product.imageKey),
-                                                favorite = false,
+                                                favorite = product.id in state.favoriteIds,
                                                 onClick = { onOpenProduct(product.id) },
-                                                onFavoriteChange = { wishlistPlaceholderProduct = displayName },
                                                 modifier = Modifier.weight(1f)
                                             )
                                         }
@@ -296,19 +296,6 @@ internal fun ProductCatalogScreen(
                 }
             )
         }
-    }
-
-    wishlistPlaceholderProduct?.let { name ->
-        AlertDialog(
-            onDismissRequest = { wishlistPlaceholderProduct = null },
-            title = { Text(stringResource(R.string.catalog_wishlist_unavailable_title)) },
-            text = { Text(stringResource(R.string.catalog_wishlist_unavailable_body, name)) },
-            confirmButton = {
-                TextButton(onClick = { wishlistPlaceholderProduct = null }) {
-                    Text(stringResource(R.string.catalog_placeholder_close))
-                }
-            }
-        )
     }
 }
 

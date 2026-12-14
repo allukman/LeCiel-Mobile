@@ -35,6 +35,7 @@ import com.leciel.design.core.navigation.base.BaseNavGraph
 import com.leciel.design.core.navigation.helper.NavigationState
 import com.leciel.design.core.navigation.helper.Navigator
 import com.leciel.design.core.navigation.route.CatalogGraph.CollectionsLandingRoute
+import com.leciel.design.core.navigation.route.CatalogGraph.WishlistLandingRoute
 import com.leciel.design.core.navigation.route.HomeGraph.HomeLandingRoute
 import com.leciel.design.core.navigation.route.InfoGraph.InfoLandingRoute
 
@@ -130,5 +131,6 @@ private fun NavigationState.toEntries(
 private fun getBottomNav() = listOf(
     BottomNavItem(route = HomeLandingRoute, icon = R.drawable.ic_home, label = "Home"),
     BottomNavItem(route = CollectionsLandingRoute, icon = R.drawable.ic_collections, label = "Koleksi"),
+    BottomNavItem(route = WishlistLandingRoute, icon = R.drawable.ic_wishlist, label = "Wishlist"),
     BottomNavItem(route = InfoLandingRoute, icon = R.drawable.ic_info, label = "Info")
 )
