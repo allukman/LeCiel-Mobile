@@ -48,16 +48,16 @@ import com.leciel.design.core.common.ui.component.LeCielLoadingState
 import com.leciel.design.core.common.ui.component.LeCielMessageState
 import com.leciel.design.core.common.ui.component.LeCielProductCard
 import com.leciel.design.core.common.ui.component.LeCielSearchField
+import com.leciel.design.core.common.ui.component.leCielAssetUri
 import com.leciel.design.core.common.ui.component.attr.AppTopBarAttr
 import com.leciel.design.core.common.ui.theme.LeCielSpacing
 import com.leciel.design.core.data.model.catalog.CatalogSortOption
 import com.leciel.design.core.navigation.helper.Navigator
 import com.leciel.design.core.navigation.route.CatalogGraph.ProductCatalogRoute
+import com.leciel.design.core.navigation.route.CatalogGraph.ProductDetailRoute
 import com.leciel.design.feature.catalog.R
 import com.leciel.design.feature.catalog.viewmodel.ProductCatalogUiState
 import com.leciel.design.feature.catalog.viewmodel.ProductCatalogViewModel
-
-private enum class CatalogPlaceholder { Detail, Wishlist }
 
 @Composable
 internal fun ProductCatalogRouteScreen(
@@ -77,7 +77,8 @@ internal fun ProductCatalogRouteScreen(
         onQueryChange = viewModel::onQueryChange,
         onSelectCollection = viewModel::onSelectCollection,
         onSelectSort = viewModel::onSelectSort,
-        onResetFilters = viewModel::onResetFilters
+        onResetFilters = viewModel::onResetFilters,
+        onOpenProduct = { productId -> navigator.navigate(ProductDetailRoute(productId = productId)) }
     )
 }
 
@@ -91,11 +92,11 @@ internal fun ProductCatalogScreen(
     onQueryChange: (String) -> Unit,
     onSelectCollection: (String?) -> Unit,
     onSelectSort: (CatalogSortOption) -> Unit,
-    onResetFilters: () -> Unit
+    onResetFilters: () -> Unit,
+    onOpenProduct: (String) -> Unit = {}
 ) {
     var showSortSheet by rememberSaveable { mutableStateOf(false) }
-    var placeholder by rememberSaveable { mutableStateOf<CatalogPlaceholder?>(null) }
-    var selectedProductName by rememberSaveable { mutableStateOf<String?>(null) }
+    var wishlistPlaceholderProduct by rememberSaveable { mutableStateOf<String?>(null) }
     val searchFocusRequester = remember { FocusRequester() }
 
     LaunchedEffect(initialSearchFocus) {
@@ -169,15 +170,6 @@ internal fun ProductCatalogScreen(
                             }
                         }
                     }
-                }
-
-                item(key = "demo-notice", contentType = "notice") {
-                    Text(
-                        text = stringResource(R.string.catalog_demo_notice),
-                        modifier = Modifier.padding(horizontal = LeCielSpacing.screen),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
                 }
 
                 if (state.content == null) {
@@ -275,18 +267,11 @@ internal fun ProductCatalogScreen(
                                             LeCielProductCard(
                                                 name = displayName,
                                                 collection = collectionName,
-                                                imageUrl = null,
+                                                imageUrl = leCielAssetUri(product.imageKey),
                                                 favorite = false,
-                                                onClick = {
-                                                    selectedProductName = displayName
-                                                    placeholder = CatalogPlaceholder.Detail
-                                                },
-                                                onFavoriteChange = {
-                                                    selectedProductName = displayName
-                                                    placeholder = CatalogPlaceholder.Wishlist
-                                                },
-                                                modifier = Modifier.weight(1f),
-                                                imageRes = catalogImage(product.imageKey)
+                                                onClick = { onOpenProduct(product.id) },
+                                                onFavoriteChange = { wishlistPlaceholderProduct = displayName },
+                                                modifier = Modifier.weight(1f)
                                             )
                                         }
                                     }
@@ -313,22 +298,13 @@ internal fun ProductCatalogScreen(
         }
     }
 
-    placeholder?.let { current ->
-        val name = selectedProductName ?: unnamedProduct
-        val (dialogTitle, dialogBody) = when (current) {
-            CatalogPlaceholder.Detail ->
-                stringResource(R.string.catalog_detail_unavailable_title) to
-                    stringResource(R.string.catalog_detail_unavailable_body, name)
-            CatalogPlaceholder.Wishlist ->
-                stringResource(R.string.catalog_wishlist_unavailable_title) to
-                    stringResource(R.string.catalog_wishlist_unavailable_body, name)
-        }
+    wishlistPlaceholderProduct?.let { name ->
         AlertDialog(
-            onDismissRequest = { placeholder = null },
-            title = { Text(dialogTitle) },
-            text = { Text(dialogBody) },
+            onDismissRequest = { wishlistPlaceholderProduct = null },
+            title = { Text(stringResource(R.string.catalog_wishlist_unavailable_title)) },
+            text = { Text(stringResource(R.string.catalog_wishlist_unavailable_body, name)) },
             confirmButton = {
-                TextButton(onClick = { placeholder = null }) {
+                TextButton(onClick = { wishlistPlaceholderProduct = null }) {
                     Text(stringResource(R.string.catalog_placeholder_close))
                 }
             }

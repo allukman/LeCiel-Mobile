@@ -7,22 +7,25 @@ import com.leciel.design.core.common.ui.theme.LeCielDesignTheme
 import com.leciel.design.core.data.model.catalog.CatalogCollection
 import com.leciel.design.core.data.model.catalog.CatalogContent
 import com.leciel.design.core.data.model.catalog.CatalogProduct
+import com.leciel.design.core.data.model.catalog.CatalogProductDetail
 import com.leciel.design.core.data.model.catalog.CatalogSortOption
 import com.leciel.design.feature.catalog.screen.CollectionsScreen
 import com.leciel.design.feature.catalog.screen.ProductCatalogScreen
+import com.leciel.design.feature.catalog.screen.ProductDetailScreen
 import com.leciel.design.feature.catalog.viewmodel.CollectionsUiState
 import com.leciel.design.feature.catalog.viewmodel.ProductCatalogUiState
+import com.leciel.design.feature.catalog.viewmodel.ProductDetailUiState
 
 private val previewCatalog = CatalogContent(
     collections = listOf(
-        CatalogCollection("demo-bridal", "Contoh Bridal", "Aksesori rambut pengantin", "bridal"),
-        CatalogCollection("demo-jewelry", "Contoh Jewelry", "Perhiasan mutiara lembut", "jewelry"),
-        CatalogCollection("demo-details", "Contoh Detail", "Ornamen detail halus", "detail")
+        CatalogCollection("bridal", "LeCiel Bridal", "Aksesori rambut pengantin modern", "blooming_bridal.jpg"),
+        CatalogCollection("jalika", "Jalika by LeCiel", "Seri DI KA LA & keanggunan kontemporer", "dikala_1.jpg"),
+        CatalogCollection("crown", "Crown & Tiara", "Mahkota & tiara kristal berkilau", "crown_aurelia_1.jpg")
     ),
     products = listOf(
-        CatalogProduct("p1", "demo-bridal", "Contoh Pearl Comb", "Sisir mutiara", "bridal", listOf("bridal"), "2026-09-18"),
-        CatalogProduct("p2", "demo-jewelry", "Contoh Pearl Earrings", "Anting gantung", "jewelry", listOf("jewelry"), "2026-10-08"),
-        CatalogProduct("p3", "demo-details", "Contoh Bridal Hairpiece", "Hiasan rambut", "detail", listOf("detail"), "2026-10-02")
+        CatalogProduct("dikala-dawn", "jalika", "Di Ka La Dawn Headpiece", "Siluet lembut fajar hingga senja", "dikala_1.jpg", listOf("jalika"), "2026-10-08"),
+        CatalogProduct("aurelia-crown", "crown", "Aurelia Crystal Crown", "Mahkota kristal berkilau", "crown_aurelia_1.jpg", listOf("crown"), "2026-10-09"),
+        CatalogProduct("golden-bird", "bridal", "Golden Bird Hairpiece", "Sentuhan emas ethereal", "golden_bird_1.jpg", listOf("bridal"), "2026-10-06")
     )
 )
 
@@ -78,6 +81,50 @@ private fun ProductCatalogErrorPreview() {
             onSelectCollection = {},
             onSelectSort = {},
             onResetFilters = {}
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ProductDetailLightPreview() {
+    LeCielDesignTheme {
+        ProductDetailScreen(
+            state = ProductDetailUiState(
+                detail = CatalogProductDetail(
+                    product = CatalogProduct(
+                        id = "dikala-dawn",
+                        collectionId = "jalika",
+                        name = "Di Ka La Dawn Headpiece",
+                        description = "Terinspirasi dari transisi fajar hingga senja, menghadirkan siluet lembut untuk pengantin modern.",
+                        imageKey = "dikala_1.jpg",
+                        tags = listOf("jalika", "bridal", "headpiece"),
+                        createdAt = "2026-10-08",
+                        galleryImageKeys = listOf("dikala_1.jpg", "dikala_2.jpg", "dikala_3.jpg")
+                    ),
+                    collection = previewCatalog.collections.first(),
+                    relatedProducts = previewCatalog.products.drop(1)
+                ),
+                loading = false
+            ),
+            onBack = {},
+            onRetry = {},
+            onOpenCollection = {},
+            onOpenRelatedProduct = {}
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ProductDetailNotFoundPreview() {
+    LeCielDesignTheme {
+        ProductDetailScreen(
+            state = ProductDetailUiState(detail = null, loading = false, notFound = true),
+            onBack = {},
+            onRetry = {},
+            onOpenCollection = {},
+            onOpenRelatedProduct = {}
         )
     }
 }

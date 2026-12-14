@@ -30,10 +30,11 @@ fun LeCielButton(
         Text(text)
     }
     val target = modifier.heightIn(min = LeCielSpacing.touchTarget)
+    val pillShape = androidx.compose.foundation.shape.RoundedCornerShape(50)
     when (style) {
-        LeCielButtonStyle.Primary -> Button(onClick, target, enabled = enabled && !loading, content = content)
-        LeCielButtonStyle.Secondary -> OutlinedButton(onClick, target, enabled = enabled && !loading, content = content)
-        LeCielButtonStyle.Text -> TextButton(onClick, target, enabled = enabled && !loading, content = content)
+        LeCielButtonStyle.Primary -> Button(onClick, target, enabled = enabled && !loading, shape = pillShape, content = content)
+        LeCielButtonStyle.Secondary -> OutlinedButton(onClick, target, enabled = enabled && !loading, shape = pillShape, content = content)
+        LeCielButtonStyle.Text -> TextButton(onClick, target, enabled = enabled && !loading, shape = pillShape, content = content)
     }
 }
 
@@ -69,7 +70,15 @@ fun LeCielSearchField(
 ) {
     OutlinedTextField(
         value = query, onValueChange = onQueryChange, modifier = modifier.fillMaxWidth(),
-        label = { Text(label) }, singleLine = true, shape = MaterialTheme.shapes.small,
+        placeholder = { Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+        singleLine = true,
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surface,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+            focusedBorderColor = MaterialTheme.colorScheme.primary
+        ),
         trailingIcon = if (query.isNotEmpty()) {
             { TextButton(onClick = { onQueryChange("") }) { Text(clearLabel) } }
         } else null
@@ -78,7 +87,20 @@ fun LeCielSearchField(
 
 @Composable
 fun LeCielFilterChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    FilterChip(selected, onClick, label = { Text(label) }, modifier = modifier.heightIn(min = LeCielSpacing.touchTarget))
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(label) },
+        modifier = modifier.heightIn(min = 42.dp),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
+        colors = FilterChipDefaults.filterChipColors(
+            selectedContainerColor = MaterialTheme.colorScheme.primary,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+            labelColor = MaterialTheme.colorScheme.onSurface
+        ),
+        border = null
+    )
 }
 
 /** Exclusive choice for showroom or sort options. State and validation belong to the feature. */

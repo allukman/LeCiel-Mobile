@@ -51,9 +51,9 @@ class HomeContentParserTest {
         val json = java.io.File("src/main/assets/home_demo.json").readText()
         val home = HomeContentParser.parse(json)
         assertNotNull(home.banner)
-        assertEquals(3, home.collections.size)
-        assertEquals(4, home.products.size)
+        assertTrue(home.collections.size >= 5)
+        assertTrue(home.products.size >= 6)
         assertTrue(home.products.all { product -> home.collections.any { it.id == product.collectionId } })
-        assertTrue(home.products.all { it.name?.startsWith("Contoh") == true })
+        assertTrue(home.products.all { !it.name.isNullOrBlank() && !it.name!!.contains("Contoh", ignoreCase = true) })
     }
 }

@@ -1,19 +1,73 @@
 {
   "banner": {
-    "title": "Detail kecil,\nmomen yang berarti.",
-    "description": "Sebuah eksplorasi aksesori bridal dalam nuansa lembut dan elegan.",
-    "collectionId": "demo-bridal",
-    "imageKey": "bridal"
+    "title": "Keanggunan abadi,\ndirancang untukmu.",
+    "description": "Eksplorasi headpiece bridal, tiara kristal, dan aksesori heritage karya Le Ciel Design.",
+    "collectionId": "jalika",
+    "imageKey": "dikala_1.jpg"
   },
   "collections": [
-    {"id": "demo-bridal", "name": "Contoh Bridal", "imageKey": "bridal"},
-    {"id": "demo-jewelry", "name": "Contoh Jewelry", "imageKey": "jewelry"},
-    {"id": "demo-details", "name": "Contoh Detail", "imageKey": "detail"}
+    {
+      "id": "bridal",
+      "name": "LeCiel Bridal",
+      "imageKey": "blooming_bridal.jpg"
+    },
+    {
+      "id": "jalika",
+      "name": "Jalika by LeCiel",
+      "imageKey": "dikala_1.jpg"
+    },
+    {
+      "id": "oriental",
+      "name": "Oriental Heritage",
+      "imageKey": "oriental_story.jpg"
+    },
+    {
+      "id": "crown",
+      "name": "Crown & Tiara",
+      "imageKey": "crown_aurelia_1.jpg"
+    },
+    {
+      "id": "nusantara",
+      "name": "Nusantara & Jade",
+      "imageKey": "jade_1.jpg"
+    }
   ],
   "products": [
-    {"id": "demo-comb", "collectionId": "demo-bridal", "name": "Contoh Pearl Comb", "imageKey": "bridal"},
-    {"id": "demo-earrings", "collectionId": "demo-jewelry", "name": "Contoh Pearl Earrings", "imageKey": "jewelry"},
-    {"id": "demo-hairpiece", "collectionId": "demo-details", "name": "Contoh Bridal Hairpiece", "imageKey": "detail"},
-    {"id": "demo-keepsake", "collectionId": "demo-jewelry", "name": "Contoh Keepsake Set", "imageKey": "jewelry"}
+    {
+      "id": "dikala-dawn",
+      "collectionId": "jalika",
+      "name": "Di Ka La Dawn Headpiece",
+      "imageKey": "dikala_1.jpg"
+    },
+    {
+      "id": "aurelia-crown",
+      "collectionId": "crown",
+      "name": "Aurelia Crystal Crown",
+      "imageKey": "crown_aurelia_1.jpg"
+    },
+    {
+      "id": "golden-bird",
+      "collectionId": "bridal",
+      "name": "Golden Bird Hairpiece",
+      "imageKey": "golden_bird_1.jpg"
+    },
+    {
+      "id": "crimson-blossom",
+      "collectionId": "oriental",
+      "name": "Crimson Blossom Sangjit",
+      "imageKey": "crimson_1.jpg"
+    },
+    {
+      "id": "jade-eternity",
+      "collectionId": "nusantara",
+      "name": "Jade Eternity Hairpiece",
+      "imageKey": "jade_1.jpg"
+    },
+    {
+      "id": "celeste-tiara",
+      "collectionId": "crown",
+      "name": "Celeste Marquise Tiara",
+      "imageKey": "crown_celeste_1.jpg"
+    }
   ]
 }

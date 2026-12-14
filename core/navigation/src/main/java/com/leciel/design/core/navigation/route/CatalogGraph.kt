@@ -12,4 +12,9 @@ sealed interface CatalogGraph : NavKey {
         val collectionId: String? = null,
         val initialSearchFocus: Boolean = false
     ) : CatalogGraph
+
+    @Serializable
+    data class ProductDetailRoute(
+        val productId: String
+    ) : CatalogGraph
 }

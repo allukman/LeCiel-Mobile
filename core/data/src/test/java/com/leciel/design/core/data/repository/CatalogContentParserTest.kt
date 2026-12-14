@@ -56,10 +56,28 @@ class CatalogContentParserTest {
         assertTrue(catalog.collections.size >= 5)
         assertTrue(catalog.products.size >= 10)
         assertTrue(catalog.products.all { product -> catalog.collections.any { it.id == product.collectionId } })
-        assertTrue(catalog.collections.all { it.name?.startsWith("Contoh") == true })
-        assertTrue(catalog.products.all { it.name?.startsWith("Contoh") == true })
+        assertTrue(catalog.collections.all { !it.name.isNullOrBlank() && !it.name!!.contains("Contoh", ignoreCase = true) })
+        assertTrue(catalog.products.all { !it.name.isNullOrBlank() && !it.name!!.contains("Contoh", ignoreCase = true) })
 
         val catalogCollectionIds = catalog.collections.map { it.id }.toSet()
         assertTrue(home.collections.all { it.id in catalogCollectionIds })
+        assertTrue(catalog.products.all { it.galleryImageKeys.isNotEmpty() })
+        val catalogProductIds = catalog.products.map { it.id }.toSet()
+        assertTrue(home.products.all { it.id in catalogProductIds })
+    }
+
+    @Test
+    fun parsesGalleryFallbackAndOptionalAttributes() {
+        val catalog = CatalogContentParser.parse(
+            """{
+                "products":[
+                    {"id":"p1","imageKey":"bridal","attributes":{"Gaya":"Minimalis"," ":"kosong","Kosong":" "}},
+                    {"id":"p2","imageKey":"bridal","galleryImageKeys":["detail"," ","jewelry"]}
+                ]
+            }"""
+        )
+        assertEquals(listOf("bridal"), catalog.products[0].galleryImageKeys)
+        assertEquals(mapOf("Gaya" to "Minimalis"), catalog.products[0].attributes)
+        assertEquals(listOf("detail", "jewelry"), catalog.products[1].galleryImageKeys)
     }
 }

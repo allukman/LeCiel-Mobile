@@ -59,7 +59,22 @@ class CatalogFilterEngineTest {
 
     @Test
     fun detectsSortableDates() {
+        assertEquals("p1", sampleContent.products.first().id)
         assertTrue(CatalogFilterEngine.hasSortableDates(sampleContent.products))
         assertFalse(CatalogFilterEngine.hasSortableDates(listOf(CatalogProduct("p1", null, "A", null, null))))
+    }
+
+    @Test
+    fun resolvesProductDetailWithRelatedProductsFromSameCollection() {
+        val detail = CatalogFilterEngine.resolveProductDetail(sampleContent, "p1")
+        assertEquals("p1", detail?.product?.id)
+        assertEquals("c-bridal", detail?.collection?.id)
+        assertEquals(listOf("p3"), detail?.relatedProducts?.map { it.id })
+    }
+
+    @Test
+    fun returnsNullWhenProductIdDoesNotExist() {
+        val detail = CatalogFilterEngine.resolveProductDetail(sampleContent, "missing")
+        assertEquals(null, detail)
     }
 }

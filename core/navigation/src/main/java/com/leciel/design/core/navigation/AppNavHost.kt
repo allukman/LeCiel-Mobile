@@ -1,5 +1,9 @@
 package com.leciel.design.core.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -54,15 +58,18 @@ fun AppNavHost(navGraphs: Set<@JvmSuppressWildcards BaseNavGraph>) {
         }
     }
 
-    Column(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize()) {
         NavDisplay(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
+            modifier = Modifier.fillMaxSize(),
             entries = navigationState.toEntries(entryProvider),
-            onBack = { navigator.goBack() }
+            onBack = { navigator.goBack() },
+            transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(180)) },
+            popTransitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(180)) },
+            predictivePopTransitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(180)) }
         )
 
         AppBottomBar(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.align(BottomCenter),
             bottomNavItems = bottomNavItems,
             selectedRoute = navigationState.topLevelRoute,
             showBottomNav = showBottomNav,

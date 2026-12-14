@@ -8,10 +8,10 @@ import com.leciel.design.feature.home.screen.HomeLandingScreen
 import com.leciel.design.feature.home.viewmodel.HomeUiState
 
 private val previewContent = HomeContent(
-    HomeBanner("Detail kecil,\nmomen yang berarti.", "Sebuah eksplorasi aksesori bridal.", "demo-bridal", "bridal"),
-    listOf(HomeCollection("demo-bridal", "Contoh Bridal", "bridal"), HomeCollection("demo-jewelry", "Contoh Jewelry", "jewelry")),
-    listOf(HomeProduct("demo-comb", "demo-bridal", "Contoh Pearl Comb", "bridal"),
-        HomeProduct("demo-earrings", "demo-jewelry", "Contoh Earrings", "jewelry"))
+    HomeBanner("Keanggunan abadi,\ndirancang untukmu.", "Eksplorasi aksesori bridal Le Ciel Design.", "jalika", "dikala_1.jpg"),
+    listOf(HomeCollection("bridal", "LeCiel Bridal", "blooming_bridal.jpg"), HomeCollection("jalika", "Jalika by LeCiel", "dikala_1.jpg")),
+    listOf(HomeProduct("dikala-dawn", "jalika", "Di Ka La Dawn Headpiece", "dikala_1.jpg"),
+        HomeProduct("aurelia-crown", "crown", "Aurelia Crystal Crown", "crown_aurelia_1.jpg"))
 )
 
 @Preview(name = "Home - Editorial", showBackground = true, widthDp = 390, heightDp = 844)

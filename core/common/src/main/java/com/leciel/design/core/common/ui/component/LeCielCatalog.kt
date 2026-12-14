@@ -84,17 +84,47 @@ fun LeCielProductCard(
     modifier: Modifier = Modifier,
     imageRes: Int? = null
 ) {
-    Column(modifier) {
-        Card(onClick = onClick, shape = MaterialTheme.shapes.small) {
-            LeCielProductImage(imageUrl, name, Modifier.fillMaxWidth().aspectRatio(0.8f), imageRes = imageRes)
-            Column(Modifier.padding(LeCielSpacing.md)) {
-                Text(collection, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    Card(
+        onClick = onClick,
+        modifier = modifier,
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
+        Box {
+            LeCielProductImage(
+                imageUrl = imageUrl,
+                contentDescription = name,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(0.85f),
+                imageRes = imageRes
+            )
+            Surface(
+                shape = androidx.compose.foundation.shape.CircleShape,
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.86f),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(LeCielSpacing.sm)
+                    .size(38.dp)
+            ) {
+                LeCielFavoriteButton(favorite, onFavoriteChange)
             }
         }
-        // Separate touch target prevents the card action from consuming favorite clicks.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            LeCielFavoriteButton(favorite, onFavoriteChange)
+        Column(Modifier.padding(horizontal = LeCielSpacing.md, vertical = 12.dp)) {
+            Text(
+                text = collection,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = name,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

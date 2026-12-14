@@ -16,7 +16,15 @@ data class CatalogProduct(
     val description: String?,
     val imageKey: String?,
     val tags: List<String> = emptyList(),
-    val createdAt: String? = null
+    val createdAt: String? = null,
+    val galleryImageKeys: List<String> = listOfNotNull(imageKey),
+    val attributes: Map<String, String> = emptyMap()
+)
+
+data class CatalogProductDetail(
+    val product: CatalogProduct,
+    val collection: CatalogCollection?,
+    val relatedProducts: List<CatalogProduct>
 )
 
 data class CatalogContent(
@@ -77,4 +85,25 @@ object CatalogFilterEngine {
 
     fun hasSortableDates(products: List<CatalogProduct>): Boolean =
         products.any { !it.createdAt.isNullOrBlank() }
+
+    fun resolveProductDetail(
+        content: CatalogContent,
+        productId: String,
+        maxRelated: Int = 6
+    ): CatalogProductDetail? {
+        val product = content.products.find { it.id == productId } ?: return null
+        val collection = product.collectionId?.let { id -> content.collections.find { it.id == id } }
+        val related = if (product.collectionId == null) {
+            emptyList()
+        } else {
+            content.products
+                .filter { it.id != product.id && it.collectionId == product.collectionId }
+                .take(maxRelated)
+        }
+        return CatalogProductDetail(
+            product = product,
+            collection = collection,
+            relatedProducts = related
+        )
+    }
 }

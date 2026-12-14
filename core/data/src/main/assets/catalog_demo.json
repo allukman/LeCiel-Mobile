@@ -1,126 +1,156 @@
 {
   "collections": [
     {
-      "id": "demo-bridal",
-      "name": "Contoh Bridal",
-      "description": "Rangkaian contoh aksesori rambut dan headpiece untuk tampilan pengantin modern.",
-      "imageKey": "bridal"
+      "id": "bridal",
+      "name": "LeCiel Bridal",
+      "description": "Aksesori rambut, veil piece, dan headpiece pengantin dengan sentuhan romantis.",
+      "imageKey": "blooming_bridal.jpg"
     },
     {
-      "id": "demo-jewelry",
-      "name": "Contoh Jewelry",
-      "description": "Pilihan contoh anting, kalung, dan set perhiasan bernuansa mutiara lembut.",
-      "imageKey": "jewelry"
+      "id": "jalika",
+      "name": "Jalika by LeCiel",
+      "description": "Seri DI KA LA dan rancangan modern yang memadukan kelembutan dan karakter.",
+      "imageKey": "dikala_1.jpg"
     },
     {
-      "id": "demo-details",
-      "name": "Contoh Detail",
-      "description": "Sentuhan contoh detail halus dan ornamen aksen untuk momen spesial.",
-      "imageKey": "detail"
+      "id": "oriental",
+      "name": "Oriental Heritage",
+      "description": "Headpiece sangjit, cheongsam, dan detail oriental berkarakter klasik.",
+      "imageKey": "oriental_story.jpg"
     },
     {
-      "id": "demo-oriental",
-      "name": "Contoh Oriental",
-      "description": "Inspirasi contoh aksesori dengan sentuhan motif klasik untuk upacara adat.",
-      "imageKey": "detail"
+      "id": "crown",
+      "name": "Crown & Tiara",
+      "description": "Mahkota dan tiara kristal berkilau untuk tampilan pengantin yang megah.",
+      "imageKey": "crown_aurelia_1.jpg"
     },
     {
-      "id": "demo-ready",
-      "name": "Contoh Ready to Wear",
-      "description": "Contoh aksesori pilihan yang ringkas untuk acara lamaran dan resepsi intim.",
-      "imageKey": "jewelry"
+      "id": "nusantara",
+      "name": "Nusantara & Jade",
+      "description": "Suntiang, inspirasi warisan budaya, serta keanggunan batu jade alami.",
+      "imageKey": "jade_1.jpg"
     }
   ],
   "products": [
     {
-      "id": "demo-comb",
-      "collectionId": "demo-bridal",
-      "name": "Contoh Pearl Comb",
-      "description": "Contoh sisir rambut mutiara untuk tatanan sanggul rendah.",
-      "imageKey": "bridal",
-      "tags": ["bridal", "mutiara", "sanggul", "comb"],
-      "createdAt": "2026-09-18"
-    },
-    {
-      "id": "demo-earrings",
-      "collectionId": "demo-jewelry",
-      "name": "Contoh Pearl Earrings",
-      "description": "Contoh anting gantung bernuansa champagne dan mutiara.",
-      "imageKey": "jewelry",
-      "tags": ["jewelry", "anting", "mutiara"],
-      "createdAt": "2026-09-25"
-    },
-    {
-      "id": "demo-hairpiece",
-      "collectionId": "demo-details",
-      "name": "Contoh Bridal Hairpiece",
-      "description": "Contoh hiasan rambut detail bunga dan kristal lembut.",
-      "imageKey": "detail",
-      "tags": ["bridal", "hairpiece", "bunga"],
-      "createdAt": "2026-10-02"
-    },
-    {
-      "id": "demo-keepsake",
-      "collectionId": "demo-jewelry",
-      "name": "Contoh Keepsake Set",
-      "description": "Contoh set perhiasan serasi untuk resepsi dan kenang-kenangan.",
-      "imageKey": "jewelry",
-      "tags": ["jewelry", "set", "keepsake"],
-      "createdAt": "2026-10-06"
-    },
-    {
-      "id": "demo-tiara",
-      "collectionId": "demo-bridal",
-      "name": "Contoh Aurelia Tiara",
-      "description": "Contoh tiara siluet ramping dengan aksen daun lembut.",
-      "imageKey": "bridal",
-      "tags": ["bridal", "tiara", "crown"],
+      "id": "dikala-dawn",
+      "collectionId": "jalika",
+      "name": "Di Ka La Dawn Headpiece",
+      "description": "Terinspirasi dari transisi fajar hingga senja, menghadirkan siluet lembut yang membingkai rambut dengan anggun.",
+      "imageKey": "dikala_1.jpg",
+      "galleryImageKeys": ["dikala_1.jpg", "dikala_2.jpg", "dikala_3.jpg"],
+      "tags": ["jalika", "bridal", "headpiece", "modern"],
       "createdAt": "2026-10-08"
     },
     {
-      "id": "demo-veil-pin",
-      "collectionId": "demo-bridal",
-      "name": "Contoh Lumiere Veil Pin",
-      "description": "Contoh pin veil minimalis untuk melengkapi kerudung pengantin.",
-      "imageKey": "detail",
-      "tags": ["bridal", "pin", "veil"],
-      "createdAt": "2026-09-10"
+      "id": "jalika-veil-piece",
+      "collectionId": "jalika",
+      "name": "Jalika Ethereal Hairpiece",
+      "description": "Rancangan ringan dan bersih dari lini Jalika by LeCiel untuk melengkapi gaun pengantin minimalis.",
+      "imageKey": "jalika_wedding.jpg",
+      "galleryImageKeys": ["jalika_wedding.jpg", "carpet_glow.jpg"],
+      "tags": ["jalika", "wedding", "minimalis"],
+      "createdAt": "2026-09-28"
     },
     {
-      "id": "demo-oriental-pin",
-      "collectionId": "demo-oriental",
-      "name": "Contoh Lotus Hairpin",
-      "description": "Contoh tusuk sanggul bernuansa oriental untuk prosesi sangjit.",
-      "imageKey": "detail",
-      "tags": ["oriental", "sangjit", "hairpin"],
+      "id": "golden-bird",
+      "collectionId": "bridal",
+      "name": "Golden Bird Hairpiece",
+      "description": "Perpaduan nuansa emas dan siluet burung yang ringan, menghadirkan kesan ethereal pada hari istimewa.",
+      "imageKey": "golden_bird_1.jpg",
+      "galleryImageKeys": ["golden_bird_1.jpg", "golden_bird_2.jpg"],
+      "tags": ["bridal", "gold", "hairpiece"],
+      "createdAt": "2026-10-06"
+    },
+    {
+      "id": "blooming-flora",
+      "collectionId": "bridal",
+      "name": "Blooming Flora Comb",
+      "description": "Aksesori rambut bertema kelopak mekar yang dirancang untuk momen lamaran dan pemberkatan.",
+      "imageKey": "blooming_bridal.jpg",
+      "galleryImageKeys": ["blooming_bridal.jpg", "engagement_1.jpg", "engagement_2.jpg"],
+      "tags": ["bridal", "lamaran", "floral", "comb"],
+      "createdAt": "2026-09-22"
+    },
+    {
+      "id": "crimson-blossom",
+      "collectionId": "oriental",
+      "name": "Crimson Blossom Sangjit",
+      "description": "Aksen kelopak emas dan merah crimson yang memadukan tradisi dan keanggunan modern untuk prosesi sangjit.",
+      "imageKey": "crimson_1.jpg",
+      "galleryImageKeys": ["crimson_1.jpg", "crimson_2.jpg", "crimson_3.jpg"],
+      "tags": ["oriental", "sangjit", "crimson", "floral"],
       "createdAt": "2026-10-05"
     },
     {
-      "id": "demo-oriental-earrings",
-      "collectionId": "demo-oriental",
-      "name": "Contoh Crimson Blossom Drop",
-      "description": "Contoh anting aksen kelopak untuk busana cheongsam.",
-      "imageKey": "jewelry",
-      "tags": ["oriental", "anting", "cheongsam"],
-      "createdAt": "2026-09-29"
+      "id": "oriental-symphony",
+      "collectionId": "oriental",
+      "name": "Oriental Symphony Headpiece",
+      "description": "Karya seni detail halus yang memadukan elegansi tradisi oriental dengan sentuhan kontemporer.",
+      "imageKey": "oriental_symphony.jpg",
+      "galleryImageKeys": ["oriental_symphony.jpg", "oriental_story.jpg", "chinese_bridal.jpg"],
+      "tags": ["oriental", "cheongsam", "headpiece"],
+      "createdAt": "2026-09-30"
     },
     {
-      "id": "demo-ready-stud",
-      "collectionId": "demo-ready",
-      "name": "Contoh Solitaire Pearl Stud",
-      "description": "Contoh anting tusuk ringkas untuk acara lamaran dan formal.",
-      "imageKey": "jewelry",
-      "tags": ["ready", "anting", "lamaran"],
+      "id": "something-blue",
+      "collectionId": "oriental",
+      "name": "Something Blue Hairpiece",
+      "description": "Sentuhan biru lembut sebagai penghormatan halus pada tradisi, cocok untuk acara lamaran dan sangjit.",
+      "imageKey": "something_blue_1.jpg",
+      "galleryImageKeys": ["something_blue_1.jpg", "something_blue_2.jpg", "sangjit_ray.jpg"],
+      "tags": ["oriental", "blue", "lamaran", "sangjit"],
+      "createdAt": "2026-10-03"
+    },
+    {
+      "id": "aurelia-crown",
+      "collectionId": "crown",
+      "name": "Aurelia Crystal Crown",
+      "description": "Mahkota kristal dengan tatanan simetris berkilau untuk siluet pengantin klasik yang megah.",
+      "imageKey": "crown_aurelia_1.jpg",
+      "galleryImageKeys": ["crown_aurelia_1.jpg", "crown_aurelia_2.jpg"],
+      "tags": ["crown", "tiara", "kristal", "bridal"],
       "createdAt": "2026-10-09"
     },
     {
-      "id": "demo-ready-clip",
-      "collectionId": "demo-ready",
-      "name": "Contoh Petite Silk Clip",
-      "description": "Contoh jepit rambut ringkas untuk tampilan pesta sehari-hari.",
-      "imageKey": "bridal",
-      "tags": ["ready", "clip", "minimalis"],
-      "createdAt": "2026-09-15"
+      "id": "celeste-tiara",
+      "collectionId": "crown",
+      "name": "Celeste Marquise Tiara",
+      "description": "Tiara dengan aksen potongan marquise dan lengkung halus untuk tampilan anggun dan berkelas.",
+      "imageKey": "crown_celeste_1.jpg",
+      "galleryImageKeys": ["crown_celeste_1.jpg", "crown_celeste_2.jpg"],
+      "tags": ["tiara", "crown", "marquise"],
+      "createdAt": "2026-10-01"
+    },
+    {
+      "id": "seraphina-tiara",
+      "collectionId": "crown",
+      "name": "Seraphina Royal Tiara",
+      "description": "Tiara berstruktur elegan yang dirancang untuk menjadi pusat perhatian pada resepsi malam.",
+      "imageKey": "crown_seraphina_1.jpg",
+      "galleryImageKeys": ["crown_seraphina_1.jpg", "crown_seraphina_2.jpg"],
+      "tags": ["tiara", "crown", "royal"],
+      "createdAt": "2026-09-19"
+    },
+    {
+      "id": "jade-eternity",
+      "collectionId": "nusantara",
+      "name": "Jade Eternity Hairpiece",
+      "description": "Keindahan batu jade yang menenangkan, dirangkai untuk menemani janji suci di hari istimewa.",
+      "imageKey": "jade_1.jpg",
+      "galleryImageKeys": ["jade_1.jpg", "jade_2.jpg", "jade_3.jpg", "stone_heaven.jpg"],
+      "tags": ["jade", "heritage", "hairpiece"],
+      "createdAt": "2026-10-07"
+    },
+    {
+      "id": "suntiang-minang",
+      "collectionId": "nusantara",
+      "name": "Suntiang Minang Heritage",
+      "description": "Mahkota Suntiang yang melambangkan keanggunan dan kekuatan wanita Minang dengan detail ukiran halus.",
+      "imageKey": "suntiang_minang.jpg",
+      "galleryImageKeys": ["suntiang_minang.jpg", "tribhuwana_heritage.jpg"],
+      "tags": ["nusantara", "suntiang", "adat", "heritage"],
+      "createdAt": "2026-09-25"
     }
   ]
 }
