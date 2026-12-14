@@ -1,0 +1,21 @@
+<resources>
+    <string name="info_title">Info</string>
+    <string name="info_subtitle">Tentang Le Ciel Design &amp; kanal resmi</string>
+    <string name="info_brand_name">Le Ciel Design</string>
+    <string name="info_brand_tagline">BRIDAL ACCESSORIES &amp; JEWELRY</string>
+    <string name="info_about_heading">Tentang Brand</string>
+    <string name="info_about_body">Le Ciel Design merancang aksesori bridal, headpiece, mahkota kristal, serta perhiasan untuk pernikahan, sangjit, dan acara spesial. Setiap karya hadir untuk melengkapi karakter unik pengantin, termasuk layanan konsultasi dan rancangan custom.</string>
+    <string name="info_showroom_heading">Showroom &amp; Konsultasi</string>
+    <string name="info_showroom_cta">Ajukan Konsultasi Showroom</string>
+    <string name="info_links_heading">Kanal Resmi</string>
+    <string name="info_link_instagram_title">Instagram</string>
+    <string name="info_link_instagram_sub">\@leciel.design</string>
+    <string name="info_link_website_title">Website Resmi</string>
+    <string name="info_link_website_sub">lecieldesign.com</string>
+    <string name="info_link_linktree_title">Linktree &amp; Kontak</string>
+    <string name="info_link_linktree_sub">linktr.ee/leciel.design</string>
+    <string name="info_privacy_heading">Privasi &amp; Aplikasi</string>
+    <string name="info_privacy_notice">Anda menjelajahi katalog sebagai tamu tanpa akun. Daftar wishlist tersimpan secara lokal di perangkat Anda dan tidak dikirim ke server eksternal.</string>
+    <string name="info_app_version">Versi Aplikasi %1$s</string>
+    <string name="info_open_link_error">Tidak ada aplikasi yang dapat membuka tautan ini</string>
+</resources>

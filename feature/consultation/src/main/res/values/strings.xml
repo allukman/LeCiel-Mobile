@@ -1,0 +1,30 @@
+<resources>
+    <string name="consult_title">Konsultasi Showroom</string>
+    <string name="consult_subtitle">Pilih lokasi showroom dan lengkapi detail singkat untuk melanjutkan percakapan dengan tim Le Ciel Design.</string>
+    <string name="consult_product_ref_label">Produk referensi</string>
+    <string name="consult_showroom_heading">Pilih Showroom</string>
+    <string name="consult_showroom_error">Pilih showroom Jakarta atau Surabaya terlebih dahulu.</string>
+    <string name="consult_form_heading">Informasi Anda</string>
+    <string name="consult_name_label">Nama lengkap</string>
+    <string name="consult_name_error">Nama wajib diisi.</string>
+    <string name="consult_contact_label">Nomor WhatsApp atau email</string>
+    <string name="consult_contact_helper">Digunakan agar tim showroom dapat menghubungi Anda kembali.</string>
+    <string name="consult_contact_required">Kontak wajib diisi.</string>
+    <string name="consult_contact_invalid">Masukkan nomor telepon minimal 8 digit atau email yang valid.</string>
+    <string name="consult_date_label">Tanggal preferensi (opsional)</string>
+    <string name="consult_date_placeholder">Pilih tanggal preferensi kunjungan</string>
+    <string name="consult_date_clear">Hapus tanggal</string>
+    <string name="consult_date_confirm">Pilih</string>
+    <string name="consult_date_cancel">Batal</string>
+    <string name="consult_date_notice">Tanggal preferensi bukan slot yang telah dikonfirmasi. Jadwal kunjungan akan dikonfirmasi langsung oleh tim showroom melalui WhatsApp.</string>
+    <string name="consult_notes_label">Catatan tambahan (opsional)</string>
+    <string name="consult_notes_helper">Misalnya: tanggal acara, warna gaun, atau pertanyaan khusus.</string>
+    <string name="consult_cta">Lanjutkan ke WhatsApp</string>
+    <string name="consult_fallback_title">Siapkan Pesan Konsultasi</string>
+    <string name="consult_fallback_body">Pesan konsultasi Anda sudah siap. Salin pesan di bawah lalu lanjutkan melalui kanal resmi Le Ciel Design.</string>
+    <string name="consult_copy_message">Salin Pesan</string>
+    <string name="consult_open_official">Buka Kanal Resmi</string>
+    <string name="consult_close">Tutup</string>
+    <string name="consult_copied_toast">Pesan konsultasi disalin</string>
+    <string name="consult_no_browser_toast">Tidak ada aplikasi yang dapat membuka tautan</string>
+</resources>

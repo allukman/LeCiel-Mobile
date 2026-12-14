@@ -5,11 +5,11 @@ import androidx.navigation3.runtime.NavKey
 import com.leciel.design.core.navigation.base.BaseNavGraph
 import com.leciel.design.core.navigation.helper.Navigator
 import com.leciel.design.core.navigation.route.InfoGraph.InfoLandingRoute
-import com.leciel.design.feature.info.screen.InfoLandingScreen
+import com.leciel.design.feature.info.screen.InfoRoute
 import javax.inject.Inject
 
 class InfoNavGraphImpl @Inject constructor() : BaseNavGraph {
     override fun EntryProviderScope<NavKey>.createGraph(navigator: Navigator) {
-        entry<InfoLandingRoute> { InfoLandingScreen() }
+        entry<InfoLandingRoute> { InfoRoute(navigator) }
     }
 }

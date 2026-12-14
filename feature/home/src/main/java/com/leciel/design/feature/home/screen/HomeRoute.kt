@@ -8,6 +8,7 @@ import com.leciel.design.core.navigation.helper.Navigator
 import com.leciel.design.core.navigation.route.CatalogGraph.CollectionsLandingRoute
 import com.leciel.design.core.navigation.route.CatalogGraph.ProductCatalogRoute
 import com.leciel.design.core.navigation.route.CatalogGraph.ProductDetailRoute
+import com.leciel.design.core.navigation.route.ConsultationGraph.ConsultationRoute
 import com.leciel.design.feature.home.viewmodel.HomeViewModel
 
 @Composable
@@ -23,6 +24,7 @@ internal fun HomeRoute(
         onOpenCollections = { navigator.navigate(CollectionsLandingRoute) },
         onOpenCatalog = { collectionId -> navigator.navigate(ProductCatalogRoute(collectionId = collectionId)) },
         onOpenProduct = { productId -> navigator.navigate(ProductDetailRoute(productId = productId)) },
+        onOpenConsultation = { navigator.navigate(ConsultationRoute()) },
         onToggleFavorite = viewModel::toggleFavorite
     )
 }

@@ -77,6 +77,7 @@ import com.leciel.design.core.common.ui.theme.LeCielSpacing
 import com.leciel.design.core.navigation.helper.Navigator
 import com.leciel.design.core.navigation.route.CatalogGraph.ProductCatalogRoute
 import com.leciel.design.core.navigation.route.CatalogGraph.ProductDetailRoute
+import com.leciel.design.core.navigation.route.ConsultationGraph.ConsultationRoute
 import com.leciel.design.feature.catalog.R
 import com.leciel.design.feature.catalog.viewmodel.ProductDetailUiState
 import com.leciel.design.feature.catalog.viewmodel.ProductDetailViewModel
@@ -101,6 +102,9 @@ internal fun ProductDetailRouteScreen(
         onOpenRelatedProduct = { productId ->
             navigator.navigate(ProductDetailRoute(productId = productId))
         },
+        onOpenConsultation = { productId, productName ->
+            navigator.navigate(ConsultationRoute(productId = productId, productName = productName))
+        },
         onToggleFavorite = viewModel::toggleFavorite
     )
 }
@@ -113,9 +117,9 @@ internal fun ProductDetailScreen(
     onRetry: () -> Unit,
     onOpenCollection: (String) -> Unit,
     onOpenRelatedProduct: (String) -> Unit,
+    onOpenConsultation: (String, String) -> Unit = { _, _ -> },
     onToggleFavorite: (String) -> Unit = {}
 ) {
-    var consultProductName by rememberSaveable { mutableStateOf<String?>(null) }
     var viewerStartPage by rememberSaveable { mutableStateOf<Int?>(null) }
 
     val context = LocalContext.current
@@ -347,7 +351,7 @@ internal fun ProductDetailScreen(
                             }
                             LeCielButton(
                                 text = stringResource(R.string.detail_consult_cta),
-                                onClick = { consultProductName = displayName },
+                                onClick = { onOpenConsultation(product.id, displayName) },
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(54.dp)
@@ -368,19 +372,6 @@ internal fun ProductDetailScreen(
                 }
             }
         }
-    }
-
-    consultProductName?.let { name ->
-        AlertDialog(
-            onDismissRequest = { consultProductName = null },
-            title = { Text(stringResource(R.string.detail_consult_unavailable_title)) },
-            text = { Text(stringResource(R.string.detail_consult_unavailable_body, name)) },
-            confirmButton = {
-                TextButton(onClick = { consultProductName = null }) {
-                    Text(stringResource(R.string.catalog_placeholder_close))
-                }
-            }
-        )
     }
 }
 

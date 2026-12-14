@@ -37,9 +37,9 @@ internal fun HomeLandingScreen(
     onOpenCollections: () -> Unit = {},
     onOpenCatalog: (String?) -> Unit = {},
     onOpenProduct: (String) -> Unit = {},
+    onOpenConsultation: () -> Unit = {},
     onToggleFavorite: (String) -> Unit = {}
 ) {
-    var showConsultNotice by rememberSaveable { mutableStateOf(false) }
     var selectedFilterId by rememberSaveable { mutableStateOf<String?>(null) }
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -257,25 +257,12 @@ internal fun HomeLandingScreen(
                         title = stringResource(R.string.home_consult_title),
                         description = stringResource(R.string.home_consult_body),
                         actionLabel = stringResource(R.string.home_consult_action),
-                        onAction = { showConsultNotice = true },
+                        onAction = onOpenConsultation,
                         modifier = Modifier.padding(horizontal = LeCielSpacing.screen)
                     )
                 }
             }
         }
-    }
-
-    if (showConsultNotice) {
-        AlertDialog(
-            onDismissRequest = { showConsultNotice = false },
-            title = { Text(stringResource(R.string.home_pending_title)) },
-            text = { Text(stringResource(R.string.home_consult_pending)) },
-            confirmButton = {
-                TextButton(onClick = { showConsultNotice = false }) {
-                    Text(stringResource(R.string.home_close))
-                }
-            }
-        )
     }
 }
 
