@@ -14,10 +14,16 @@ import com.leciel.design.core.common.ui.theme.LeCielSpacing
 import com.leciel.design.feature.home.R
 import com.leciel.design.feature.home.viewmodel.HomeUiState
 
-private enum class HomeNotice { Search, Catalog, Detail, Wishlist, Consultation }
+private enum class HomeNotice { Detail, Wishlist, Consultation }
 
 @Composable
-internal fun HomeLandingScreen(state: HomeUiState, onRetry: () -> Unit) {
+internal fun HomeLandingScreen(
+    state: HomeUiState,
+    onRetry: () -> Unit,
+    onOpenSearch: () -> Unit = {},
+    onOpenCollections: () -> Unit = {},
+    onOpenCatalog: (String?) -> Unit = {}
+) {
     var notice by rememberSaveable { mutableStateOf<HomeNotice?>(null) }
     var selectedName by rememberSaveable { mutableStateOf<String?>(null) }
     fun showNotice(value: HomeNotice, name: String? = null) {
@@ -37,7 +43,7 @@ internal fun HomeLandingScreen(state: HomeUiState, onRetry: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(LeCielSpacing.lg)
             ) {
                 item(key = "search", contentType = "search") {
-                    LeCielButton(stringResource(R.string.home_search), { showNotice(HomeNotice.Search) },
+                    LeCielButton(stringResource(R.string.home_search), onOpenSearch,
                         Modifier.fillMaxWidth().padding(horizontal = LeCielSpacing.screen), style = LeCielButtonStyle.Secondary)
                 }
                 item(key = "demo", contentType = "notice") {
@@ -68,13 +74,13 @@ internal fun HomeLandingScreen(state: HomeUiState, onRetry: () -> Unit) {
                     content.banner?.let { banner ->
                         item(key = "hero", contentType = "campaign") {
                             LeCielCampaignBanner(banner.title, banner.description.orEmpty(), stringResource(R.string.home_explore),
-                                { showNotice(HomeNotice.Catalog, content.collections.find { it.id == banner.collectionId }?.name) },
+                                { onOpenCatalog(banner.collectionId) },
                                 Modifier.padding(horizontal = LeCielSpacing.screen), imageRes = homeImage(banner.imageKey), imageAspectRatio = 1.3f)
                         }
                     }
                     item(key = "collections-heading", contentType = "heading") {
                         LeCielSectionHeader(stringResource(R.string.home_collections), Modifier.padding(horizontal = LeCielSpacing.screen),
-                            stringResource(R.string.home_view_all), { showNotice(HomeNotice.Catalog) })
+                            stringResource(R.string.home_view_all), onOpenCollections)
                     }
                     item(key = "collections", contentType = "collections") {
                         if (content.collections.isEmpty()) {
@@ -83,14 +89,14 @@ internal fun HomeLandingScreen(state: HomeUiState, onRetry: () -> Unit) {
                             horizontalArrangement = Arrangement.spacedBy(LeCielSpacing.md)) {
                             items(content.collections, key = { it.id }, contentType = { "collection" }) { collection ->
                                 LeCielCollectionCard(collection.name ?: stringResource(R.string.home_unnamed_collection), null,
-                                    { showNotice(HomeNotice.Catalog, collection.name) },
+                                    { onOpenCatalog(collection.id) },
                                     Modifier.width(LeCielSpacing.section * 5), imageRes = homeImage(collection.imageKey))
                             }
                         }
                     }
                     item(key = "products-heading", contentType = "heading") {
                         LeCielSectionHeader(stringResource(R.string.home_products), Modifier.padding(horizontal = LeCielSpacing.screen),
-                            stringResource(R.string.home_view_all), { showNotice(HomeNotice.Catalog) })
+                            stringResource(R.string.home_view_all), { onOpenCatalog(null) })
                     }
                     if (content.products.isEmpty()) {
                         item(key = "products-empty", contentType = "state") {
@@ -125,8 +131,6 @@ internal fun HomeLandingScreen(state: HomeUiState, onRetry: () -> Unit) {
     }
     notice?.let { selected ->
         val message = when (selected) {
-            HomeNotice.Search -> R.string.home_search_pending
-            HomeNotice.Catalog -> R.string.home_catalog_pending
             HomeNotice.Detail -> R.string.home_detail_pending
             HomeNotice.Wishlist -> R.string.home_wishlist_pending
             HomeNotice.Consultation -> R.string.home_consult_pending

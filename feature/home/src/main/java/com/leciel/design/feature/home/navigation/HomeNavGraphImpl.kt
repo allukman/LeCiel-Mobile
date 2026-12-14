@@ -14,7 +14,7 @@ import javax.inject.Inject
 
 class HomeNavGraphImpl @Inject constructor() : BaseNavGraph {
     override fun EntryProviderScope<NavKey>.createGraph(navigator: Navigator) {
-        entry<HomeLandingRoute> { HomeRoute() }
+        entry<HomeLandingRoute> { HomeRoute(navigator) }
         entry<HomeReceivedObjectRoute> { args -> HomeReceivedObjectScreen(navigator, args) }
         entry<HomeFetchApiRoute> { HomeFetchApiScreen(navigator) }
     }

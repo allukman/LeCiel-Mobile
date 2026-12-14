@@ -1,0 +1,126 @@
+{
+  "collections": [
+    {
+      "id": "demo-bridal",
+      "name": "Contoh Bridal",
+      "description": "Rangkaian contoh aksesori rambut dan headpiece untuk tampilan pengantin modern.",
+      "imageKey": "bridal"
+    },
+    {
+      "id": "demo-jewelry",
+      "name": "Contoh Jewelry",
+      "description": "Pilihan contoh anting, kalung, dan set perhiasan bernuansa mutiara lembut.",
+      "imageKey": "jewelry"
+    },
+    {
+      "id": "demo-details",
+      "name": "Contoh Detail",
+      "description": "Sentuhan contoh detail halus dan ornamen aksen untuk momen spesial.",
+      "imageKey": "detail"
+    },
+    {
+      "id": "demo-oriental",
+      "name": "Contoh Oriental",
+      "description": "Inspirasi contoh aksesori dengan sentuhan motif klasik untuk upacara adat.",
+      "imageKey": "detail"
+    },
+    {
+      "id": "demo-ready",
+      "name": "Contoh Ready to Wear",
+      "description": "Contoh aksesori pilihan yang ringkas untuk acara lamaran dan resepsi intim.",
+      "imageKey": "jewelry"
+    }
+  ],
+  "products": [
+    {
+      "id": "demo-comb",
+      "collectionId": "demo-bridal",
+      "name": "Contoh Pearl Comb",
+      "description": "Contoh sisir rambut mutiara untuk tatanan sanggul rendah.",
+      "imageKey": "bridal",
+      "tags": ["bridal", "mutiara", "sanggul", "comb"],
+      "createdAt": "2026-09-18"
+    },
+    {
+      "id": "demo-earrings",
+      "collectionId": "demo-jewelry",
+      "name": "Contoh Pearl Earrings",
+      "description": "Contoh anting gantung bernuansa champagne dan mutiara.",
+      "imageKey": "jewelry",
+      "tags": ["jewelry", "anting", "mutiara"],
+      "createdAt": "2026-09-25"
+    },
+    {
+      "id": "demo-hairpiece",
+      "collectionId": "demo-details",
+      "name": "Contoh Bridal Hairpiece",
+      "description": "Contoh hiasan rambut detail bunga dan kristal lembut.",
+      "imageKey": "detail",
+      "tags": ["bridal", "hairpiece", "bunga"],
+      "createdAt": "2026-10-02"
+    },
+    {
+      "id": "demo-keepsake",
+      "collectionId": "demo-jewelry",
+      "name": "Contoh Keepsake Set",
+      "description": "Contoh set perhiasan serasi untuk resepsi dan kenang-kenangan.",
+      "imageKey": "jewelry",
+      "tags": ["jewelry", "set", "keepsake"],
+      "createdAt": "2026-10-06"
+    },
+    {
+      "id": "demo-tiara",
+      "collectionId": "demo-bridal",
+      "name": "Contoh Aurelia Tiara",
+      "description": "Contoh tiara siluet ramping dengan aksen daun lembut.",
+      "imageKey": "bridal",
+      "tags": ["bridal", "tiara", "crown"],
+      "createdAt": "2026-10-08"
+    },
+    {
+      "id": "demo-veil-pin",
+      "collectionId": "demo-bridal",
+      "name": "Contoh Lumiere Veil Pin",
+      "description": "Contoh pin veil minimalis untuk melengkapi kerudung pengantin.",
+      "imageKey": "detail",
+      "tags": ["bridal", "pin", "veil"],
+      "createdAt": "2026-09-10"
+    },
+    {
+      "id": "demo-oriental-pin",
+      "collectionId": "demo-oriental",
+      "name": "Contoh Lotus Hairpin",
+      "description": "Contoh tusuk sanggul bernuansa oriental untuk prosesi sangjit.",
+      "imageKey": "detail",
+      "tags": ["oriental", "sangjit", "hairpin"],
+      "createdAt": "2026-10-05"
+    },
+    {
+      "id": "demo-oriental-earrings",
+      "collectionId": "demo-oriental",
+      "name": "Contoh Crimson Blossom Drop",
+      "description": "Contoh anting aksen kelopak untuk busana cheongsam.",
+      "imageKey": "jewelry",
+      "tags": ["oriental", "anting", "cheongsam"],
+      "createdAt": "2026-09-29"
+    },
+    {
+      "id": "demo-ready-stud",
+      "collectionId": "demo-ready",
+      "name": "Contoh Solitaire Pearl Stud",
+      "description": "Contoh anting tusuk ringkas untuk acara lamaran dan formal.",
+      "imageKey": "jewelry",
+      "tags": ["ready", "anting", "lamaran"],
+      "createdAt": "2026-10-09"
+    },
+    {
+      "id": "demo-ready-clip",
+      "collectionId": "demo-ready",
+      "name": "Contoh Petite Silk Clip",
+      "description": "Contoh jepit rambut ringkas untuk tampilan pesta sehari-hari.",
+      "imageKey": "bridal",
+      "tags": ["ready", "clip", "minimalis"],
+      "createdAt": "2026-09-15"
+    }
+  ]
+}
