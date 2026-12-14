@@ -35,7 +35,12 @@ class MainActivity : ComponentActivity() {
                 Surface(modifier = Modifier.fillMaxSize()) {
                    CompositionLocalProvider(LocalActivity provides this) {
                        val entryState by entryViewModel.uiState.collectAsState()
-                       EntryScreen(entryState, entryViewModel::loadEntry, entryViewModel::enterAsGuest) {
+                       EntryScreen(
+                           state = entryState,
+                           onRetry = entryViewModel::loadEntry,
+                           onEnterAsGuest = entryViewModel::enterAsGuest,
+                           onSignInWithGoogle = entryViewModel::signInWithGoogle
+                       ) {
                            AppNavHost(navGraphs = navGraphs)
                        }
                    }

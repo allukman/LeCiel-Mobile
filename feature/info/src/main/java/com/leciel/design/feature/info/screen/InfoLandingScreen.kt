@@ -22,8 +22,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -45,10 +47,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leciel.design.core.common.ui.component.LeCielButton
+import com.leciel.design.core.common.ui.component.LeCielButtonStyle
 import com.leciel.design.core.common.ui.component.LeCielNotice
 import com.leciel.design.core.common.ui.component.LeCielProductImage
 import com.leciel.design.core.common.ui.component.leCielAssetUri
 import com.leciel.design.core.common.ui.theme.LeCielSpacing
+import com.leciel.design.core.data.model.auth.AuthSession
 import com.leciel.design.core.navigation.helper.Navigator
 import com.leciel.design.core.navigation.route.ConsultationGraph.ConsultationRoute
 import com.leciel.design.feature.info.R
@@ -67,6 +71,8 @@ internal fun InfoRoute(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val openError = stringResource(R.string.info_open_link_error)
+    val signedOutToast = stringResource(R.string.info_account_signed_out_toast)
+    val signInErrorToast = stringResource(R.string.info_account_sign_in_error_toast)
     val versionName = remember(context) {
         runCatching {
             context.packageManager.getPackageInfo(context.packageName, 0).versionName
@@ -76,6 +82,20 @@ internal fun InfoRoute(
     InfoLandingScreen(
         state = state,
         versionName = versionName,
+        onSignInWithGoogle = {
+            viewModel.signInWithGoogle { result ->
+                val message = result.fold(
+                    onSuccess = { name -> context.getString(R.string.info_account_signed_in_toast, name) },
+                    onFailure = { signInErrorToast }
+                )
+                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            }
+        },
+        onSignOut = {
+            viewModel.signOut {
+                Toast.makeText(context, signedOutToast, Toast.LENGTH_SHORT).show()
+            }
+        },
         onOpenConsultation = { navigator.navigate(ConsultationRoute()) },
         onOpenExternalLink = { url -> openExternalUrl(context, url, openError) }
     )
@@ -85,6 +105,8 @@ internal fun InfoRoute(
 internal fun InfoLandingScreen(
     state: InfoUiState,
     versionName: String = "1.0",
+    onSignInWithGoogle: () -> Unit = {},
+    onSignOut: () -> Unit = {},
     onOpenConsultation: () -> Unit = {},
     onOpenExternalLink: (String) -> Unit = {}
 ) {
@@ -120,6 +142,16 @@ internal fun InfoLandingScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
+                // F-10 Account Status Card (Guest vs Google Signed-In)
+                item(key = "account-card") {
+                    AccountStatusCard(
+                        session = state.session,
+                        busy = state.authBusy,
+                        onSignInWithGoogle = onSignInWithGoogle,
+                        onSignOut = onSignOut
+                    )
+                }
+
                 // Brand Editorial Hero Card
                 item(key = "brand-hero") {
                     Surface(
@@ -294,6 +326,100 @@ internal fun InfoLandingScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AccountStatusCard(
+    session: AuthSession,
+    busy: Boolean,
+    onSignInWithGoogle: () -> Unit,
+    onSignOut: () -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f))
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            when (session) {
+                AuthSession.Guest -> {
+                    Text(
+                        text = stringResource(R.string.info_account_guest_title),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+                    )
+                    Text(
+                        text = stringResource(R.string.info_account_guest_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    LeCielButton(
+                        text = stringResource(R.string.info_account_google_cta),
+                        onClick = onSignInWithGoogle,
+                        modifier = Modifier.fillMaxWidth(),
+                        loading = busy
+                    )
+                }
+                is AuthSession.SignedIn -> {
+                    val user = session.user
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            modifier = Modifier.size(46.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(
+                                    text = user.displayName.firstOrNull()?.uppercase() ?: "L",
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                text = user.displayName,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+                            )
+                            Text(
+                                text = user.email,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = MaterialTheme.colorScheme.primaryContainer
+                        ) {
+                            Text(
+                                text = stringResource(R.string.info_account_google_badge),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+                    LeCielButton(
+                        text = stringResource(R.string.info_account_sign_out),
+                        onClick = onSignOut,
+                        modifier = Modifier.fillMaxWidth(),
+                        style = LeCielButtonStyle.Secondary,
+                        loading = busy
+                    )
                 }
             }
         }

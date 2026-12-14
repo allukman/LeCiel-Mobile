@@ -56,5 +56,5 @@ private fun OnboardingSaveErrorPreview() {
 @Preview(name = "F01 · Read error", showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
 private fun EntryReadErrorPreview() {
-    LeCielDesignTheme(darkTheme = false) { EntryScreen(EntryUiState(EntryStage.ReadError), {}, {}, {}) }
+    LeCielDesignTheme(darkTheme = false) { EntryScreen(EntryUiState(EntryStage.ReadError), {}, {}, {}, {}) }
 }

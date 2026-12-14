@@ -33,7 +33,13 @@ private val chapters = listOf(R.string.entry_chapter_discover, R.string.entry_ch
 private val photoAssets = listOf("dikala_1.jpg", "oriental_symphony.jpg", "crown_aurelia_1.jpg")
 
 @Composable
-fun OnboardingScreen(saving: Boolean, saveError: Boolean, onEnterAsGuest: () -> Unit) {
+fun OnboardingScreen(
+    saving: Boolean,
+    saveError: Boolean,
+    onEnterAsGuest: () -> Unit,
+    authError: Boolean = false,
+    onSignInWithGoogle: () -> Unit = {}
+) {
     val pagerState = rememberPagerState(pageCount = { titles.size })
     val scope = rememberCoroutineScope()
 
@@ -47,6 +53,7 @@ fun OnboardingScreen(saving: Boolean, saveError: Boolean, onEnterAsGuest: () -> 
         pagerState = pagerState,
         saving = saving,
         saveError = saveError,
+        authError = authError,
         onNext = {
             if (pagerState.currentPage < titles.lastIndex) {
                 scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
@@ -62,7 +69,8 @@ fun OnboardingScreen(saving: Boolean, saveError: Boolean, onEnterAsGuest: () -> 
                 scope.launch { pagerState.animateScrollToPage(target) }
             }
         },
-        onEnterAsGuest = onEnterAsGuest
+        onEnterAsGuest = onEnterAsGuest,
+        onSignInWithGoogle = onSignInWithGoogle
     )
 }
 
@@ -84,10 +92,12 @@ internal fun OnboardingContent(
         pagerState = pagerState,
         saving = saving,
         saveError = saveError,
+        authError = false,
         onNext = onNext,
         onPrevious = onPrevious,
         onSelectPage = {},
-        onEnterAsGuest = onEnterAsGuest
+        onEnterAsGuest = onEnterAsGuest,
+        onSignInWithGoogle = {}
     )
 }
 
@@ -96,10 +106,12 @@ private fun OnboardingPagerLayout(
     pagerState: PagerState,
     saving: Boolean,
     saveError: Boolean,
+    authError: Boolean,
     onNext: () -> Unit,
     onPrevious: () -> Unit,
     onSelectPage: (Int) -> Unit,
-    onEnterAsGuest: () -> Unit
+    onEnterAsGuest: () -> Unit,
+    onSignInWithGoogle: () -> Unit
 ) {
     val bgColor = MaterialTheme.colorScheme.background
     val currentPage = pagerState.currentPage
@@ -142,7 +154,7 @@ private fun OnboardingPagerLayout(
                             .fillMaxWidth()
                             .safeDrawingPadding()
                             .padding(horizontal = LeCielSpacing.screen)
-                            .padding(bottom = 148.dp),
+                            .padding(bottom = if (page == titles.lastIndex) 208.dp else 148.dp),
                         verticalArrangement = Arrangement.spacedBy(LeCielSpacing.xs)
                     ) {
                         Text(
@@ -206,9 +218,9 @@ private fun OnboardingPagerLayout(
                     .padding(horizontal = LeCielSpacing.screen, vertical = LeCielSpacing.md),
                 verticalArrangement = Arrangement.spacedBy(LeCielSpacing.sm)
             ) {
-                if (saveError) {
+                if (saveError || authError) {
                     Text(
-                        text = stringResource(R.string.entry_save_error),
+                        text = stringResource(if (authError) R.string.entry_google_error else R.string.entry_save_error),
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall
@@ -298,6 +310,41 @@ private fun OnboardingPagerLayout(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(end = 14.dp)
                         )
+                    }
+                }
+
+                if (isLast) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                            .clip(RoundedCornerShape(50))
+                            .clickable(
+                                enabled = !saving,
+                                role = Role.Button,
+                                onClick = onSignInWithGoogle
+                            )
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Text(
+                                text = "G",
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                text = stringResource(R.string.entry_google_sign_in),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
                     }
                 }
             }

@@ -21,12 +21,19 @@ fun EntryScreen(
     state: EntryUiState,
     onRetry: () -> Unit,
     onEnterAsGuest: () -> Unit,
+    onSignInWithGoogle: () -> Unit = {},
     mainContent: @Composable () -> Unit
 ) {
     when (state.stage) {
         EntryStage.Ready -> mainContent()
         EntryStage.Loading -> EntrySplashScreen()
-        EntryStage.Onboarding -> OnboardingScreen(state.saving, state.saveError, onEnterAsGuest)
+        EntryStage.Onboarding -> OnboardingScreen(
+            saving = state.saving,
+            saveError = state.saveError,
+            authError = state.authError,
+            onEnterAsGuest = onEnterAsGuest,
+            onSignInWithGoogle = onSignInWithGoogle
+        )
         EntryStage.ReadError -> Surface(Modifier.fillMaxSize()) {
             Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.Center) {
                 LeCielMessageState(

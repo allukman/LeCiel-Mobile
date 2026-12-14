@@ -5,7 +5,9 @@
     <string name="entry_skip">Lewati</string>
     <string name="entry_next">Selanjutnya</string>
     <string name="entry_previous">Sebelumnya</string>
-    <string name="entry_guest">Jelajahi sebagai tamu</string>
+    <string name="entry_guest">Lanjut sebagai tamu</string>
+    <string name="entry_google_sign_in">Masuk dengan Google</string>
+    <string name="entry_google_error">Masuk dengan Google belum berhasil. Anda tetap dapat melanjutkan sebagai tamu.</string>
     <string name="entry_no_account">Jelajahi katalog tanpa membuat akun.</string>
     <string name="entry_page">Halaman %1$d dari %2$d</string>
     <string name="entry_chapter_discover">01 / TEMUKAN</string>

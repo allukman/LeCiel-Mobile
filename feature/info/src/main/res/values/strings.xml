@@ -1,6 +1,14 @@
 <resources>
-    <string name="info_title">Info</string>
-    <string name="info_subtitle">Tentang Le Ciel Design &amp; kanal resmi</string>
+    <string name="info_title">Profil &amp; Info</string>
+    <string name="info_subtitle">Akun, showroom, &amp; kanal resmi Le Ciel Design</string>
+    <string name="info_account_guest_title">Mode Tamu</string>
+    <string name="info_account_guest_body">Masuk dengan Google untuk melihat riwayat dan status pengajuan rental atau appointment Anda.</string>
+    <string name="info_account_google_cta">Masuk dengan Google</string>
+    <string name="info_account_google_badge">Akun Google</string>
+    <string name="info_account_sign_out">Keluar ke Mode Tamu</string>
+    <string name="info_account_signed_in_toast">Berhasil masuk sebagai %1$s</string>
+    <string name="info_account_signed_out_toast">Anda kembali ke mode tamu</string>
+    <string name="info_account_sign_in_error_toast">Masuk dengan Google belum berhasil</string>
     <string name="info_brand_name">Le Ciel Design</string>
     <string name="info_brand_tagline">BRIDAL ACCESSORIES &amp; JEWELRY</string>
     <string name="info_about_heading">Tentang Brand</string>
