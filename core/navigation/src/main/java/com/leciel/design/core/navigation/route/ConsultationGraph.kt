@@ -15,4 +15,12 @@ sealed interface ConsultationGraph : NavKey {
         val productId: String? = null,
         val productName: String? = null
     ) : ConsultationGraph
+
+    @Serializable
+    data object MyRequestsRoute : ConsultationGraph
+
+    @Serializable
+    data class RequestDetailRoute(
+        val requestId: String
+    ) : ConsultationGraph
 }

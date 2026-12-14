@@ -16,7 +16,7 @@ class DefaultShowroomRepository @Inject constructor() : ShowroomRepository {
         Showroom(
             id = "jakarta",
             city = "Jakarta",
-            locationNote = "Showroom Le Ciel Design Jakarta · Alamat lengkap dikonfirmasi saat janji temu",
+            locationNote = "Jl. Musi No. 35, Cideng, Gambir, Jakarta Pusat",
             serviceHours = "Kunjungan dengan perjanjian bersama tim showroom",
             whatsappNumber = null,
             officialLink = OFFICIAL_LINKTREE

@@ -55,6 +55,7 @@ import com.leciel.design.core.common.ui.theme.LeCielSpacing
 import com.leciel.design.core.data.model.auth.AuthSession
 import com.leciel.design.core.navigation.helper.Navigator
 import com.leciel.design.core.navigation.route.ConsultationGraph.ConsultationRoute
+import com.leciel.design.core.navigation.route.ConsultationGraph.MyRequestsRoute
 import com.leciel.design.feature.info.R
 import com.leciel.design.feature.info.viewmodel.InfoUiState
 import com.leciel.design.feature.info.viewmodel.InfoViewModel
@@ -96,6 +97,7 @@ internal fun InfoRoute(
                 Toast.makeText(context, signedOutToast, Toast.LENGTH_SHORT).show()
             }
         },
+        onOpenMyRequests = { navigator.navigate(MyRequestsRoute) },
         onOpenConsultation = { navigator.navigate(ConsultationRoute()) },
         onOpenExternalLink = { url -> openExternalUrl(context, url, openError) }
     )
@@ -107,6 +109,7 @@ internal fun InfoLandingScreen(
     versionName: String = "1.0",
     onSignInWithGoogle: () -> Unit = {},
     onSignOut: () -> Unit = {},
+    onOpenMyRequests: () -> Unit = {},
     onOpenConsultation: () -> Unit = {},
     onOpenExternalLink: (String) -> Unit = {}
 ) {
@@ -150,6 +153,62 @@ internal fun InfoLandingScreen(
                         onSignInWithGoogle = onSignInWithGoogle,
                         onSignOut = onSignOut
                     )
+                }
+
+                // F-11 My Requests entry (strictly Login-only per PRD v2.0)
+                if (state.session.isSignedIn) {
+                    item(key = "my-requests-entry") {
+                        Surface(
+                            onClick = onOpenMyRequests,
+                            shape = RoundedCornerShape(22.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(18.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.info_my_requests_title),
+                                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.info_my_requests_subtitle),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Surface(
+                                        shape = RoundedCornerShape(50),
+                                        color = MaterialTheme.colorScheme.surface
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.info_my_requests_count, state.requestCount),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                        )
+                                    }
+                                    Text(
+                                        text = "›",
+                                        style = MaterialTheme.typography.titleLarge,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
 
                 // Brand Editorial Hero Card

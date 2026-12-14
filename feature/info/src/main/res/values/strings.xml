@@ -9,6 +9,9 @@
     <string name="info_account_signed_in_toast">Berhasil masuk sebagai %1$s</string>
     <string name="info_account_signed_out_toast">Anda kembali ke mode tamu</string>
     <string name="info_account_sign_in_error_toast">Masuk dengan Google belum berhasil</string>
+    <string name="info_my_requests_title">Pengajuan Saya</string>
+    <string name="info_my_requests_subtitle">Riwayat &amp; status rental serta appointment Anda</string>
+    <string name="info_my_requests_count">%1$d pengajuan</string>
     <string name="info_brand_name">Le Ciel Design</string>
     <string name="info_brand_tagline">BRIDAL ACCESSORIES &amp; JEWELRY</string>
     <string name="info_about_heading">Tentang Brand</string>
